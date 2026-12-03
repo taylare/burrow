@@ -2321,27 +2321,27 @@ a.stat:hover {
 
 @keyframes firefly-flight {
     0% {
-        transform: translate(262px, 214px);
+        transform: translate(252px, 236px);
     }
 
     20% {
-        transform: translate(248px, 186px);
+        transform: translate(240px, 210px);
     }
 
     40% {
-        transform: translate(222px, 196px);
+        transform: translate(216px, 222px);
     }
 
     55% {
-        transform: translate(214px, 226px);
+        transform: translate(210px, 250px);
     }
 
     75% {
-        transform: translate(244px, 240px);
+        transform: translate(236px, 262px);
     }
 
     100% {
-        transform: translate(262px, 214px);
+        transform: translate(252px, 236px);
     }
 }
 

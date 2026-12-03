@@ -63,10 +63,11 @@
         </g>
 
         <!-- Firefly light falling on the book -->
-        <circle class="book-glow" cx="182" cy="262" r="70" fill="url(#frog-glow)"/>
+        <circle class="book-glow" cx="180" cy="272" r="56" fill="url(#frog-glow)"/>
 
         <!-- The frog: a chubby little thing with folded back legs, webbed
              feet and short arms hugging the book -->
+        <g transform="translate(180 310) scale(0.74) translate(-180 -310)">
         <g class="frog">
             <!-- back legs, folded up at the sides like big round cushions -->
             <ellipse cx="140" cy="287" rx="27" ry="21" fill="#88ae77"/>
@@ -90,6 +91,8 @@
             <path class="frog-body" d="M180 234c30 0 48 24 46 52-1 18-20 26-46 26s-45-8-46-26c-2-28 16-52 46-52z" fill="url(#frog-skin)"/>
             <ellipse cx="180" cy="292" rx="28" ry="19" fill="#e4efd5"/>
 
+            <!-- head, drawn a little larger than life for a chibi look -->
+            <g transform="translate(180 240) scale(1.14) translate(-180 -240)">
             <!-- head: wide and round, with two eye domes on top -->
             <ellipse cx="180" cy="222" rx="48" ry="33" fill="#a2c690"/>
             <circle cx="156" cy="197" r="16" fill="#a2c690"/>
@@ -121,6 +124,7 @@
             <ellipse cx="145" cy="229" rx="9" ry="5.5" fill="#f4a99b" opacity="0.8"/>
             <ellipse cx="215" cy="229" rx="9" ry="5.5" fill="#f4a99b" opacity="0.8"/>
             <path d="M171 232q4.5 5 9 0q4.5 5 9 0" fill="none" stroke="#2f3f2d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
 
             <!-- short arms curling round the sides of the book -->
             <path d="M150 250c-11 7-16 16-13 25" fill="none" stroke="#98bd87" stroke-width="11" stroke-linecap="round"/>
@@ -149,6 +153,7 @@
                 <circle cx="230.5" cy="276" r="3"/>
                 <circle cx="228" cy="282" r="3"/>
             </g>
+        </g>
         </g>
 
         <!-- The firefly -->
