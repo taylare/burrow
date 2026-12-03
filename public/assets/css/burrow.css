@@ -2969,3 +2969,1043 @@ body {
         width: 132px;
     }
 }
+
+/* ==========================================================================
+   16. Book page
+   Every colour here reads from --book-accent, --book-accent-soft and
+   --book-accent-deep, set on .book-page from the book's cover.
+   ========================================================================== */
+
+.book-page {
+    --book-accent: var(--sage-600);
+    --book-accent-soft: var(--sage-100);
+    --book-accent-deep: var(--sage-800);
+}
+
+/* Colours ease in when app.js swaps in the colours sampled from the cover */
+.book-hero,
+.book-page .button.accent,
+.book-page .rating-bar .track span {
+    transition: background 0.6s ease, background-color 0.6s ease, color 0.6s ease;
+}
+
+.book-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 250px;
+    gap: 2.75rem;
+    align-items: start;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.7), transparent 40%),
+        radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--book-accent) 22%, transparent), transparent 55%),
+        linear-gradient(140deg, var(--book-accent-soft), color-mix(in srgb, var(--book-accent-soft) 55%, var(--bg)));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--book-accent) 14%, transparent);
+}
+
+/* A big soft circle of the accent colour behind the cover */
+.book-hero-cover {
+    position: relative;
+}
+
+.book-hero-cover::before {
+    content: "";
+    position: absolute;
+    inset: 12% -18% -8% -18%;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--book-accent) 35%, transparent), transparent 70%);
+    filter: blur(8px);
+}
+
+.book-hero-cover .cover {
+    box-shadow:
+        0 2px 6px rgba(29, 42, 27, 0.12),
+        0 30px 50px -22px color-mix(in srgb, var(--book-accent-deep) 75%, transparent);
+    transform: rotate(-1.5deg);
+}
+
+.book-hero .eyebrow {
+    color: var(--book-accent-deep);
+}
+
+.book-hero h1 {
+    font-size: clamp(2.2rem, 4.2vw, 3.3rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 0.35rem;
+}
+
+.book-hero .subtitle {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--ink-2);
+    margin-bottom: 0.5rem;
+}
+
+.book-hero .byline {
+    font-size: 1.05rem;
+    color: var(--ink-2);
+    margin-bottom: 1rem;
+}
+
+.book-hero .byline strong {
+    color: var(--book-accent-deep);
+}
+
+.book-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.4rem;
+    font-size: 0.92rem;
+}
+
+.book-rating strong {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 500;
+}
+
+.stars.big {
+    font-size: 1.3rem;
+}
+
+.book-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.6rem;
+}
+
+.book-hero .description {
+    color: var(--ink-2);
+    max-width: 40rem;
+}
+
+.book-hero .subjects .pill {
+    background: rgba(255, 255, 255, 0.65);
+    border-color: color-mix(in srgb, var(--book-accent) 20%, transparent);
+    color: var(--book-accent-deep);
+}
+
+/* Accent buttons take the book's colour */
+.button.accent {
+    background: var(--book-accent, var(--sage-700));
+    color: #fff;
+}
+
+.button.accent:hover {
+    background: var(--book-accent-deep, var(--sage-800));
+    box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--book-accent-deep, #30502a) 80%, transparent);
+}
+
+.button.full {
+    width: 100%;
+}
+
+/* Community panel: readers and the rating chart */
+.book-community {
+    padding: 1.3rem 1.4rem;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 1px 2px rgba(29, 42, 27, 0.05);
+}
+
+.book-community h3 {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 0.75rem;
+}
+
+.reader-counts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin: 0 0 1.5rem;
+}
+
+.reader-counts div {
+    text-align: center;
+    padding: 0.55rem 0.3rem;
+    border-radius: var(--radius);
+    background: var(--book-accent-soft);
+}
+
+.reader-counts dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1.1;
+    color: var(--book-accent-deep);
+}
+
+.reader-counts dt {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ink-3);
+    order: 2;
+}
+
+.reader-counts div {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.rating-bars {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.rating-bar {
+    display: grid;
+    grid-template-columns: 30px 1fr 22px;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink-2);
+}
+
+.rating-bar .label .stars {
+    font-size: 0.75rem;
+    margin-left: 1px;
+}
+
+.rating-bar .track {
+    height: 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--book-accent) 12%, white);
+    overflow: hidden;
+}
+
+.rating-bar .track span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--book-accent);
+}
+
+.rating-bar .count {
+    text-align: right;
+    color: var(--ink-3);
+}
+
+/* Shelf panel: a soft glow of the book's colour in one corner */
+.book-page .shelf-panel {
+    background:
+        radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--book-accent-soft) 90%, transparent), transparent 55%),
+        var(--surface);
+}
+
+.panel-head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+}
+
+.panel-head h3 {
+    margin: 0;
+}
+
+.panel-head p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--ink-3);
+}
+
+.panel-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    color: var(--book-accent-deep, var(--sage-800));
+    background: linear-gradient(145deg, #fff, var(--book-accent-soft, var(--sage-100)));
+    box-shadow: 0 6px 14px -8px var(--book-accent-deep, var(--sage-800)), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+.book-page .status-options input:checked + label {
+    background: var(--book-accent);
+    color: #fff;
+    box-shadow: 0 4px 10px -6px var(--book-accent-deep);
+}
+
+.book-page .card-title h2::before {
+    background: var(--book-accent);
+}
+
+.rating-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.clear-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-3);
+    cursor: pointer;
+}
+
+.clear-rating input {
+    accent-color: var(--book-accent);
+}
+
+/* Custom shelves as toggle chips */
+.shelf-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.chip input {
+    position: absolute;
+    opacity: 0;
+}
+
+.chip span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 32px;
+    padding: 0 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.chip span:hover {
+    border-color: var(--book-accent, var(--sage-500));
+}
+
+.chip input:checked + span {
+    background: var(--book-accent-soft, var(--sage-100));
+    border-color: var(--book-accent, var(--sage-500));
+    color: var(--book-accent-deep, var(--sage-800));
+}
+
+.chip input:focus-visible + span {
+    outline: 2px solid var(--book-accent, var(--sage-500));
+    outline-offset: 2px;
+}
+
+.remove-form {
+    margin-top: 0.9rem;
+    text-align: center;
+}
+
+/* ==========================================================================
+   17. Review modal
+   ========================================================================== */
+
+.review-dialog {
+    width: min(620px, calc(100% - 2rem));
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 30px 80px -20px rgba(29, 42, 27, 0.45);
+    overflow: hidden;
+}
+
+.review-dialog::backdrop {
+    background: rgba(29, 42, 27, 0.38);
+    backdrop-filter: blur(4px);
+}
+
+.review-dialog[open] {
+    animation: dialog-in 0.35s var(--ease);
+}
+
+.review-dialog[open]::backdrop {
+    animation: backdrop-in 0.3s ease;
+}
+
+@keyframes dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes backdrop-in {
+    from {
+        opacity: 0;
+    }
+}
+
+.review-dialog-art {
+    position: relative;
+    line-height: 0;
+}
+
+.dialog-close {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(29, 42, 27, 0.15);
+}
+
+.dialog-close:hover {
+    background: #fff;
+}
+
+.review-dialog-body {
+    padding: 1.6rem 1.8rem 1.8rem;
+}
+
+.review-dialog-body .eyebrow {
+    color: var(--book-accent-deep);
+    margin-bottom: 0.5rem;
+}
+
+.review-dialog-body h2 {
+    font-size: 1.6rem;
+    margin-bottom: 0.4rem;
+}
+
+.review-dialog-body textarea {
+    min-height: 190px;
+    margin-top: 0.5rem;
+    font-size: 0.98rem;
+}
+
+.review-dialog-body textarea:focus {
+    border-color: var(--book-accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--book-accent) 18%, transparent);
+}
+
+.dialog-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* ---- Frog typing (the modal's header picture) ---- */
+
+.frog-typing {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.frog-typing .scene-wall { fill: color-mix(in srgb, var(--book-accent-soft) 80%, #fff8ec); }
+.frog-typing .scene-window { fill: #2f3a55; opacity: 0.85; }
+.frog-typing .scene-window-bars { stroke: color-mix(in srgb, var(--book-accent-soft) 80%, #fff8ec); stroke-width: 4; }
+.frog-typing .scene-moon { fill: #fff6d8; }
+.frog-typing .desk-top { fill: #c99a6b; }
+.frog-typing .desk-leg { fill: #a87a4f; }
+.frog-typing .stack-1 { fill: var(--book-accent); }
+.frog-typing .stack-2 { fill: #e9b949; }
+.frog-typing .stack-3 { fill: #9585cf; }
+.frog-typing .mug { fill: #fffaf1; }
+.frog-typing .mug-handle { fill: none; stroke: #fffaf1; stroke-width: 4; }
+.frog-typing .steam { fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: round; opacity: 0.8; }
+.frog-typing .frog-skin { fill: #97ba87; }
+.frog-typing .glasses { fill: none; stroke: #5a4632; stroke-width: 2.2; }
+.frog-typing .laptop-lid { fill: #e8e3f0; }
+.frog-typing .laptop-logo { fill: var(--book-accent); }
+.frog-typing .laptop-base { fill: #cfc8dc; }
+.frog-typing .typing-hand { fill: #8aae7a; }
+.frog-typing .word { fill: var(--book-accent); }
+.frog-typing .lamp-base,
+.frog-typing .lamp-stem { fill: #f7efdf; stroke: #f7efdf; stroke-width: 6; stroke-linecap: round; }
+.frog-typing .lamp-base { stroke-width: 0; }
+.frog-typing .lamp-stem { fill: none; }
+.frog-typing .lamp-cap { fill: #e8806b; }
+.frog-typing .lamp-spot { fill: #fff6ea; }
+.frog-typing .lamp-bulb { fill: #fff3b0; }
+
+.frog-typing .typing-hand,
+.frog-typing .typing-eye,
+.frog-typing .word,
+.frog-typing .steam,
+.frog-typing .lamp-beam,
+.frog-typing .lamp-halo,
+.frog-typing .typing-head {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+/* Hands take turns tapping the keys */
+.frog-typing .typing-hand {
+    animation: tap 0.36s ease-in-out infinite alternate;
+}
+
+.frog-typing .hand-right {
+    animation-delay: 0.18s;
+}
+
+@keyframes tap {
+    from { transform: translateY(0); }
+    to { transform: translateY(-5px); }
+}
+
+/* A tiny head bob, as if humming along */
+.frog-typing .typing-head {
+    animation: bob 2.8s ease-in-out infinite;
+}
+
+@keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(1.5px) rotate(-1.5deg); }
+}
+
+.frog-typing .typing-eye {
+    animation: frog-blink 4.5s infinite;
+}
+
+/* Words float up off the keyboard and fade away */
+.frog-typing .word {
+    opacity: 0;
+    animation: word-float 3s ease-out infinite;
+}
+
+.frog-typing .word-2 { animation-delay: 1s; }
+.frog-typing .word-3 { animation-delay: 2s; }
+
+@keyframes word-float {
+    0% { opacity: 0; transform: translateY(10px) scale(0.8); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-50px) scale(1); }
+}
+
+/* Tea steam curls upward */
+.frog-typing .steam {
+    animation: steam 2.6s ease-in-out infinite;
+}
+
+.frog-typing .steam-2 { animation-delay: 1.3s; }
+
+@keyframes steam {
+    0% { opacity: 0; transform: translateY(6px); }
+    40% { opacity: 0.8; }
+    100% { opacity: 0; transform: translateY(-12px); }
+}
+
+/* The mushroom lamp glows softly */
+.frog-typing .lamp-beam,
+.frog-typing .lamp-halo {
+    animation: lamp-glow 3.2s ease-in-out infinite;
+}
+
+@keyframes lamp-glow {
+    0%, 100% { opacity: 0.75; }
+    50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .frog-typing * {
+        animation: none !important;
+    }
+
+    .frog-typing .word {
+        opacity: 0.8;
+    }
+
+    .review-dialog[open],
+    .review-dialog[open]::backdrop {
+        animation: none;
+    }
+}
+
+@media (max-width: 1100px) {
+    .book-hero {
+        grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    .book-community {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 2rem;
+    }
+
+    .book-community h3:nth-of-type(2) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .book-community .rating-bars {
+        grid-column: 2;
+        grid-row: 2;
+    }
+}
+
+@media (max-width: 700px) {
+    .book-hero {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+        gap: 1.75rem;
+    }
+
+    .book-hero-cover {
+        max-width: 180px;
+    }
+
+    .book-community {
+        display: block;
+    }
+
+    .review-dialog-body {
+        padding: 1.25rem;
+    }
+}
+
+/* The id in the selector outranks the generic status colours above */
+#shelf-panel .status-options input:checked + label {
+    background: var(--book-accent);
+    color: #fff;
+    box-shadow: 0 4px 10px -6px var(--book-accent-deep);
+}
+
+.book-page .button.soft {
+    background: var(--book-accent-soft);
+    color: var(--book-accent-deep);
+}
+
+.book-page .button.soft:hover {
+    background: color-mix(in srgb, var(--book-accent-soft) 70%, var(--book-accent));
+}
+
+.book-page .empty-state .icon {
+    background: var(--book-accent-soft);
+    color: var(--book-accent-deep);
+}
+
+/* ==========================================================================
+   18. Motion
+   Gentle, springy movement: pages settle into place, covers tilt towards
+   you, stars pop, and the frog's little office comes alive. Everything
+   here switches off for people who've asked for reduced motion.
+   ========================================================================== */
+
+:root {
+    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---- Page entrance: content rises into place, a beat apart ---- */
+
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.book-hero,
+.welcome.banner,
+.profile-header,
+.page-heading,
+.hero > div:first-child {
+    animation: rise-in 0.7s var(--settle) both;
+}
+
+.book-page .grid-2 > *,
+.stat-row > *,
+.features > *,
+main .grid-2 > * {
+    animation: rise-in 0.7s var(--settle) both;
+    animation-delay: 0.12s;
+}
+
+.stat-row > :nth-child(2),
+.features > :nth-child(2),
+main .grid-2 > :nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.stat-row > :nth-child(3),
+.features > :nth-child(3) {
+    animation-delay: 0.28s;
+}
+
+.stat-row > :nth-child(4) {
+    animation-delay: 0.36s;
+}
+
+/* Book tiles drift in one after another */
+.book-grid > * {
+    animation: rise-in 0.6s var(--settle) both;
+}
+
+.book-grid > :nth-child(2) { animation-delay: 0.04s; }
+.book-grid > :nth-child(3) { animation-delay: 0.08s; }
+.book-grid > :nth-child(4) { animation-delay: 0.12s; }
+.book-grid > :nth-child(5) { animation-delay: 0.16s; }
+.book-grid > :nth-child(6) { animation-delay: 0.2s; }
+.book-grid > :nth-child(7) { animation-delay: 0.24s; }
+.book-grid > :nth-child(n + 8) { animation-delay: 0.28s; }
+
+/* ---- Hero art floats gently ---- */
+
+@keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -8px; }
+}
+
+.hero-art .cover:nth-of-type(1) { animation: float 6s ease-in-out infinite; }
+.hero-art .cover:nth-of-type(2) { animation: float 6s ease-in-out -2s infinite; }
+.hero-art .cover:nth-of-type(3) { animation: float 6s ease-in-out -4s infinite; }
+
+/* ---- Covers tilt towards the pointer on hover ---- */
+
+.book-tile .cover {
+    transition: transform 0.45s var(--spring), box-shadow 0.45s var(--settle);
+}
+
+.book-tile:hover .cover {
+    transform: translateY(-6px) rotate(-1.5deg) scale(1.02);
+}
+
+.book-hero-cover {
+    perspective: 900px;
+}
+
+.book-hero-cover .cover {
+    transition: transform 0.6s var(--spring), box-shadow 0.6s var(--settle);
+    animation: cover-arrive 0.9s var(--settle) both;
+}
+
+.book-hero-cover:hover .cover {
+    transform: rotateY(-12deg) rotateX(4deg) translateY(-4px);
+}
+
+@keyframes cover-arrive {
+    from {
+        opacity: 0;
+        transform: rotate(-6deg) translateY(18px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotate(-1.5deg);
+    }
+}
+
+/* The glow behind the cover breathes slowly */
+.book-hero-cover::before {
+    animation: breathe 6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0%, 100% { opacity: 0.75; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.06); }
+}
+
+/* ---- Rating bars grow from the left ---- */
+
+.rating-bar .track span {
+    transform-origin: left center;
+    animation: grow-bar 1s var(--settle) both;
+    animation-delay: 0.35s;
+}
+
+.rating-bar:nth-child(2) .track span { animation-delay: 0.42s; }
+.rating-bar:nth-child(3) .track span { animation-delay: 0.49s; }
+.rating-bar:nth-child(4) .track span { animation-delay: 0.56s; }
+.rating-bar:nth-child(5) .track span { animation-delay: 0.63s; }
+
+@keyframes grow-bar {
+    from { transform: scaleX(0); }
+}
+
+/* ---- Stars pop when you choose them ---- */
+
+.star-input input:checked + label {
+    animation: star-pop 0.45s var(--spring);
+}
+
+@keyframes star-pop {
+    0% { transform: scale(0.6) rotate(-20deg); }
+    60% { transform: scale(1.3) rotate(8deg); }
+    100% { transform: scale(1); }
+}
+
+/* ---- Segmented control and chips feel springy ---- */
+
+.status-options label,
+.chip span {
+    transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.35s var(--spring);
+}
+
+.status-options input:checked + label,
+.chip input:checked + span {
+    transform: scale(1.03);
+}
+
+.status-options label:active,
+.chip span:active,
+.button:active {
+    transform: scale(0.96);
+}
+
+.button {
+    transition: background-color 0.2s ease, box-shadow 0.25s ease, transform 0.35s var(--spring);
+}
+
+/* ---- Modal: springs up, and the picture slides in behind it ---- */
+
+.review-dialog[open] {
+    animation: dialog-spring 0.55s var(--spring);
+}
+
+@keyframes dialog-spring {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.review-dialog[open] .frog-typing {
+    animation: art-in 0.8s var(--settle) both;
+}
+
+@keyframes art-in {
+    from {
+        opacity: 0;
+        transform: scale(1.06);
+    }
+}
+
+.review-dialog[open] .review-dialog-body > * {
+    animation: rise-in 0.55s var(--settle) both;
+}
+
+.review-dialog[open] .review-dialog-body > :nth-child(3) { animation-delay: 0.08s; }
+.review-dialog[open] .review-dialog-body > :nth-child(4) { animation-delay: 0.14s; }
+.review-dialog[open] .review-dialog-body > :nth-child(5) { animation-delay: 0.2s; }
+.review-dialog[open] .review-dialog-body > :nth-child(6) { animation-delay: 0.26s; }
+
+/* ---- Frog typing: a livelier little office ---- */
+
+.frog-typing .typing-pupil,
+.frog-typing .screen-glow,
+.frog-typing .window-star,
+.frog-typing .lamp-firefly-wing,
+.frog-typing .lamp-firefly-glow {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+/* Hands squash a little as they hit the keys, with a pause now and then
+   like the frog is thinking of the next word */
+.frog-typing .typing-hand {
+    transform-origin: center bottom;
+    animation: tap-keys 1.8s ease-in-out infinite;
+}
+
+.frog-typing .hand-right {
+    animation-delay: 0.15s;
+}
+
+@keyframes tap-keys {
+    0%, 8%, 16%, 24%, 32%, 40%, 48%, 56% { transform: translateY(0) scale(1.1, 0.88); }
+    4%, 12%, 20%, 28%, 36%, 44%, 52% { transform: translateY(-6px) scale(0.95, 1.05); }
+    60%, 100% { transform: translateY(-2px) scale(1); }
+}
+
+/* Head bobs while typing, then tilts as if reading back what it wrote */
+.frog-typing .typing-head {
+    animation: think 5.4s ease-in-out infinite;
+}
+
+@keyframes think {
+    0%, 50% { transform: translateY(0) rotate(0); }
+    25% { transform: translateY(1.5px) rotate(-1deg); }
+    62%, 80% { transform: translateY(-2px) rotate(4deg); }
+    92%, 100% { transform: translateY(0) rotate(0); }
+}
+
+/* Eyes glance up from the screen during the pause */
+.frog-typing .typing-pupil {
+    animation: glance 5.4s ease-in-out infinite;
+}
+
+@keyframes glance {
+    0%, 58%, 86%, 100% { transform: translate(0, 0); }
+    64%, 80% { transform: translate(1.5px, -4px); }
+}
+
+.frog-typing .typing-eye {
+    animation: frog-blink 4.6s infinite;
+}
+
+/* The screen's light flickers softly on the frog's face */
+.frog-typing .screen-glow {
+    fill: color-mix(in srgb, var(--book-accent-soft) 60%, #ffffff);
+    opacity: 0.45;
+    animation: screen-flicker 2.2s steps(1) infinite, screen-breathe 3s ease-in-out infinite;
+    mix-blend-mode: screen;
+}
+
+@keyframes screen-flicker {
+    0%, 100% { opacity: 0.45; }
+    30% { opacity: 0.55; }
+    55% { opacity: 0.38; }
+    80% { opacity: 0.5; }
+}
+
+@keyframes screen-breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06, 1.1); }
+}
+
+/* Words, a star and a heart drift up, swaying as they go */
+.frog-typing .word {
+    opacity: 0;
+    animation: drift-up 4s cubic-bezier(0.3, 0.6, 0.4, 1) infinite;
+}
+
+.frog-typing .word-2 { animation-delay: 0.8s; }
+.frog-typing .word-3 { animation-delay: 1.6s; }
+.frog-typing .word-4 { animation-delay: 2.4s; fill: #e9b949; }
+.frog-typing .word-5 { animation-delay: 3.2s; }
+
+@keyframes drift-up {
+    0% { opacity: 0; transform: translate(0, 8px) scale(0.6) rotate(0); }
+    15% { opacity: 1; }
+    40% { transform: translate(-6px, -22px) scale(1) rotate(-8deg); }
+    70% { opacity: 0.8; transform: translate(6px, -44px) scale(1) rotate(6deg); }
+    100% { opacity: 0; transform: translate(-2px, -66px) scale(0.9) rotate(0); }
+}
+
+/* Steam curls and sways */
+.frog-typing .steam {
+    animation: steam-curl 3s ease-in-out infinite;
+}
+
+.frog-typing .steam-2 {
+    animation-delay: 1.5s;
+}
+
+@keyframes steam-curl {
+    0% { opacity: 0; transform: translate(0, 8px) skewX(0); }
+    35% { opacity: 0.85; transform: translate(2px, 0) skewX(-8deg); }
+    70% { opacity: 0.5; transform: translate(-2px, -8px) skewX(8deg); }
+    100% { opacity: 0; transform: translate(0, -16px) skewX(0); }
+}
+
+/* Stars twinkle through the window */
+.frog-typing .window-star {
+    fill: #fff6d8;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+.frog-typing .star-b { animation-delay: 1s; }
+.frog-typing .star-c { animation-delay: 2s; }
+
+/* The lamp glows warmly, with the faintest flicker */
+.frog-typing .lamp-beam,
+.frog-typing .lamp-halo {
+    animation: lamp-warm 4s ease-in-out infinite;
+}
+
+@keyframes lamp-warm {
+    0%, 100% { opacity: 0.8; }
+    45% { opacity: 1; }
+    48% { opacity: 0.88; }
+    52% { opacity: 1; }
+}
+
+/* A firefly loops lazily around the mushroom lamp */
+.frog-typing .lamp-firefly {
+    animation: lamp-orbit 7s linear infinite;
+}
+
+@keyframes lamp-orbit {
+    0% { transform: translate(492px, 70px); }
+    12% { transform: translate(500px, 46px); }
+    25% { transform: translate(476px, 26px); }
+    38% { transform: translate(444px, 22px); }
+    50% { transform: translate(412px, 36px); }
+    62% { transform: translate(400px, 62px); }
+    75% { transform: translate(414px, 96px); }
+    88% { transform: translate(462px, 104px); }
+    100% { transform: translate(492px, 70px); }
+}
+
+.frog-typing .lamp-firefly-wing {
+    fill: #ffffff;
+    opacity: 0.8;
+    animation: wing-flap 0.14s ease-in-out infinite alternate;
+}
+
+.frog-typing .wing-a { transform-origin: right bottom; }
+.frog-typing .wing-b { transform-origin: left bottom; animation-direction: alternate-reverse; }
+
+.frog-typing .lamp-firefly-tail {
+    fill: #ffe27a;
+    filter: drop-shadow(0 0 3px #ffd84d);
+}
+
+.frog-typing .lamp-firefly-glow {
+    animation: glow-pulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .frog-typing .lamp-firefly {
+        transform: translate(476px, 30px);
+    }
+
+    .frog-typing .word {
+        opacity: 0.8;
+    }
+}

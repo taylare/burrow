@@ -18,6 +18,21 @@ final class BookController extends Controller
 {
     private const RESULTS_PER_PAGE = 20;
 
+    /*
+     * Accent colours for book pages, matching the six cloth-cover colours
+     * in burrow.css (.cover.tone-N). Each is [main, soft tint, deep shade].
+     * When a book has a real cover image, app.js samples its colours in
+     * the browser and replaces these.
+     */
+    private const ACCENTS = [
+        ['main' => '#557f46', 'soft' => '#e8f1e1', 'deep' => '#30502a'],
+        ['main' => '#c4664f', 'soft' => '#fbe7e0', 'deep' => '#7e3626'],
+        ['main' => '#c1902a', 'soft' => '#fbf0d3', 'deep' => '#6e5112'],
+        ['main' => '#6d5bb4', 'soft' => '#eeeafb', 'deep' => '#43357a'],
+        ['main' => '#3f8a7f', 'soft' => '#dff1ed', 'deep' => '#22524b'],
+        ['main' => '#a3566f', 'soft' => '#f8e6ec', 'deep' => '#63293c'],
+    ];
+
     public function search(): void
     {
         $query = $this->query('q');
@@ -121,8 +136,14 @@ final class BookController extends Controller
             }
         }
 
+        $distribution = $books->ratingDistribution($workId);
+
         $this->render('books/show.twig', [
             'work' => $work,
+            'accent' => self::ACCENTS[$workId % count(self::ACCENTS)],
+            'reader_counts' => $books->readerCounts($workId),
+            'rating_distribution' => $distribution,
+            'rating_max' => max(1, max($distribution)),
             'editions' => $books->editionsForWork($workId, 8),
             'user_book' => $userBook,
             'shelves' => $shelves,

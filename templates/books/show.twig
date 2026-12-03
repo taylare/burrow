@@ -5,196 +5,273 @@
 {% block title %}{{ work.title }}{% endblock %}
 
 {% block content %}
-    <section class="book-header">
-        {{ ui.cover(work, 'L') }}
+    {#
+        The page takes its accent colours from the book. The server picks
+        them from the cloth-cover palette; if the book has a real cover,
+        app.js samples the image and swaps in its colours.
+    #}
+    <div class="book-page"
+         style="--book-accent: {{ accent.main }}; --book-accent-soft: {{ accent.soft }}; --book-accent-deep: {{ accent.deep }};"
+         {% if work.cover_id %}data-cover-src="{{ cover_url(work.cover_id, 'S') }}"{% endif %}>
 
-        <div>
-            <h1>{{ work.title }}</h1>
-            {% if work.subtitle %}<p class="subtitle">{{ work.subtitle }}</p>{% endif %}
-            <p class="byline">by
-                {% for author in work.authors %}
-                    <strong>{{ author.name }}</strong>{{ not loop.last ? ', ' }}
-                {% else %}
-                    <strong>Unknown author</strong>
-                {% endfor %}
-            </p>
-
-            <div class="book-stats">
-                {% if work.ratings_count > 0 %}
-                    <span><span class="stars">★</span> {{ work.ratings_average|number_format(1) }} · {{ work.ratings_count }} rating{{ work.ratings_count == 1 ? '' : 's' }}</span>
-                {% else %}
-                    <span>No ratings yet</span>
-                {% endif %}
-                {% if work.first_publish_year %}<span>First published {{ work.first_publish_year }}</span>{% endif %}
-                <span>{{ work.edition_count }} edition{{ work.edition_count == 1 ? '' : 's' }}</span>
+        <section class="book-hero">
+            <div class="book-hero-cover">
+                {{ ui.cover(work, 'L') }}
             </div>
 
-            {% if work.description %}
-                <div class="description">{{ work.description }}</div>
-            {% else %}
-                <p class="muted">No description yet.</p>
-            {% endif %}
+            <div class="book-hero-info">
+                <span class="eyebrow">
+                    {{ icon.draw('book', 15) }}
+                    {% if work.first_publish_year %}First published {{ work.first_publish_year }} · {% endif %}{{ work.edition_count }} edition{{ work.edition_count == 1 ? '' : 's' }}
+                </span>
+                <h1>{{ work.title }}</h1>
+                {% if work.subtitle %}<p class="subtitle">{{ work.subtitle }}</p>{% endif %}
+                <p class="byline">by
+                    {% for author in work.authors %}
+                        <strong>{{ author.name }}</strong>{{ not loop.last ? ', ' }}
+                    {% else %}
+                        <strong>Unknown author</strong>
+                    {% endfor %}
+                </p>
 
-            {% if work.subjects %}
-                <div class="subjects">
-                    {% for subject in work.subjects %}
-                        <span class="pill">{{ subject.name }}</span>
+                <div class="book-rating">
+                    {% if work.ratings_count > 0 %}
+                        <span class="stars big">{{ (work.ratings_average * 2)|round|stars }}</span>
+                        <strong>{{ work.ratings_average|number_format(1) }}</strong>
+                        <span class="muted">{{ work.ratings_count }} rating{{ work.ratings_count == 1 ? '' : 's' }} · {{ reviews|length }} review{{ reviews|length == 1 ? '' : 's' }}</span>
+                    {% else %}
+                        <span class="muted">No ratings yet. Be the first!</span>
+                    {% endif %}
+                </div>
+
+                <div class="book-actions">
+                    {% if current_user %}
+                        {% if user_book %}
+                            {{ ui.status_pill(user_book.status) }}
+                        {% endif %}
+                        <button type="button" class="button accent" data-dialog-open="review-dialog">
+                            {{ icon.draw('chat', 16) }} {{ user_book and user_book.review_body ? 'Edit your review' : 'Write a review' }}
+                        </button>
+                        <a class="button ghost" href="#shelf-panel">{{ icon.draw('plus', 16) }} {{ user_book ? 'Update shelves' : 'Add to shelves' }}</a>
+                    {% else %}
+                        <a class="button accent" href="/login?next=/books/{{ work.id }}">Log in to shelve and review</a>
+                    {% endif %}
+                </div>
+
+                {% if work.description %}
+                    <div class="description">{{ work.description }}</div>
+                {% endif %}
+
+                {% if work.subjects %}
+                    <div class="subjects">
+                        {% for subject in work.subjects %}
+                            <span class="pill">{{ subject.name }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <aside class="book-community">
+                <h3>Readers</h3>
+                <dl class="reader-counts">
+                    <div><dt>Read</dt><dd>{{ reader_counts.read }}</dd></div>
+                    <div><dt>Reading</dt><dd>{{ reader_counts.currently_reading }}</dd></div>
+                    <div><dt>Want to</dt><dd>{{ reader_counts.want_to_read }}</dd></div>
+                </dl>
+
+                <h3>Ratings</h3>
+                <div class="rating-bars">
+                    {% for stars, total in rating_distribution %}
+                        <div class="rating-bar">
+                            <span class="label">{{ stars }}<span class="stars">★</span></span>
+                            <span class="track"><span style="width: {{ (total / rating_max * 100)|round }}%"></span></span>
+                            <span class="count">{{ total }}</span>
+                        </div>
                     {% endfor %}
                 </div>
-            {% endif %}
-        </div>
-    </section>
+            </aside>
+        </section>
 
-    <div class="grid-2">
-        <div class="stack">
-            <section class="card" id="reviews">
-                <div class="card-title">
-                    <h2>Reviews</h2>
-                    <span class="muted small">{{ reviews|length }} so far</span>
+        <div class="grid-2">
+            <div class="stack">
+                <section class="card" id="reviews">
+                    <div class="card-title">
+                        <h2>Reviews</h2>
+                        {% if current_user %}
+                            <button type="button" class="button soft small" data-dialog-open="review-dialog">{{ icon.draw('chat', 15) }} {{ user_book and user_book.review_body ? 'Edit yours' : 'Write one' }}</button>
+                        {% endif %}
+                    </div>
+
+                    {% for review in reviews %}
+                        <article class="review">
+                            <div class="review-head">
+                                {{ ui.avatar(review) }}
+                                <div>
+                                    <a class="who" href="/people/{{ review.username }}">{{ review.display_name ?: review.username }}</a>
+                                    <div class="meta-line">
+                                        {% if review.rating_half_stars %}<span class="stars" title="{{ review.rating_half_stars|stars_number }} stars">{{ review.rating_half_stars|stars }}</span>{% endif %}
+                                        <span>{{ review.review_updated_at|time_ago }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="review-body">
+                                {% if review.review_has_spoilers %}
+                                    <details class="spoiler">
+                                        <summary>Contains spoilers, tap to read</summary>
+                                        {{ review.review_body|raw }}
+                                    </details>
+                                {% else %}
+                                    {# Reviews are cleaned by HtmlSanitiser before saving, so raw is safe #}
+                                    {{ review.review_body|raw }}
+                                {% endif %}
+                            </div>
+                            <div class="review-foot"><a href="/reviews/{{ review.id }}">{{ icon.draw('chat', 16) }} {{ review.comment_count }} comment{{ review.comment_count == 1 ? '' : 's' }}</a></div>
+                        </article>
+                    {% else %}
+                        <div class="empty-state">
+                            {{ icon.draw('chat') }}
+                            No reviews yet. What did you think?
+                            {% if current_user %}<button type="button" class="button accent small" data-dialog-open="review-dialog">Write the first review</button>{% endif %}
+                        </div>
+                    {% endfor %}
+                </section>
+
+                {% if editions %}
+                    <section class="card">
+                        <div class="card-title"><h2>Editions</h2></div>
+                        <table class="table">
+                            <thead>
+                                <tr><th>Edition</th><th>Publisher</th><th>Published</th><th>ISBN</th></tr>
+                            </thead>
+                            <tbody>
+                                {% for edition in editions %}
+                                    <tr>
+                                        <td>{{ edition.physical_format ?: 'Edition' }}{% if edition.page_count %} · {{ edition.page_count }} pages{% endif %}</td>
+                                        <td>{{ edition.publisher ?: '—' }}</td>
+                                        <td>{{ edition.publish_date ?: '—' }}</td>
+                                        <td class="small">{{ edition.isbn_13 ?: edition.isbn_10 ?: '—' }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </section>
+                {% endif %}
+            </div>
+
+            <aside class="stack">
+                {% if current_user %}
+                    <section class="card shelf-panel" id="shelf-panel">
+                        <div class="panel-head">
+                            <span class="panel-badge">{{ icon.draw('books', 20) }}</span>
+                            <div>
+                                <h3>{{ user_book ? 'On your shelves' : 'Add to your shelves' }}</h3>
+                                <p>Status, rating, dates and shelves</p>
+                            </div>
+                        </div>
+
+                        <form method="post" action="/books/{{ work.id }}/shelf">
+                            {{ csrf_field() }}
+
+                            <fieldset class="status-options">
+                                <legend class="visually-hidden">Reading status</legend>
+                                {% for value, label in {want_to_read: 'Want to read', currently_reading: 'Reading', read: 'Read', did_not_finish: 'Did not finish'} %}
+                                    <input type="radio" id="status-{{ value }}" name="status" value="{{ value }}" {{ (user_book.status ?? 'want_to_read') == value ? 'checked' }}>
+                                    <label for="status-{{ value }}">{{ label }}</label>
+                                {% endfor %}
+                            </fieldset>
+
+                            <div class="field">
+                                <span class="field-label">Your rating</span>
+                                <div class="rating-row">
+                                    <div class="star-input" role="radiogroup" aria-label="Rating">
+                                        {% for stars in 5..1 %}
+                                            <input type="radio" id="rating-{{ stars }}" name="rating" value="{{ stars * 2 }}" {{ user_book.rating_half_stars is defined and user_book.rating_half_stars == stars * 2 ? 'checked' }}>
+                                            <label for="rating-{{ stars }}" title="{{ stars }} star{{ stars == 1 ? '' : 's' }}">★</label>
+                                        {% endfor %}
+                                    </div>
+                                    <label class="clear-rating"><input type="radio" name="rating" value="" {{ not user_book or not user_book.rating_half_stars ? 'checked' }}> Clear</label>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="field">
+                                    <label for="started_on">Started</label>
+                                    <input type="date" id="started_on" name="started_on" value="{{ user_book.latest_read.started_on ?? '' }}">
+                                </div>
+                                <div class="field">
+                                    <label for="finished_on">Finished</label>
+                                    <input type="date" id="finished_on" name="finished_on" value="{{ user_book.latest_read.finished_on ?? '' }}">
+                                </div>
+                            </div>
+
+                            {% if shelves %}
+                                <div class="field">
+                                    <span class="field-label">Shelves</span>
+                                    <div class="shelf-chips">
+                                        {% for shelf in shelves %}
+                                            <label class="chip">
+                                                <input type="checkbox" name="shelves[]" value="{{ shelf.id }}" {{ user_book and shelf.id in user_book.shelf_ids ? 'checked' }}>
+                                                <span>{{ icon.draw('tag', 14) }} {{ shelf.name }}</span>
+                                            </label>
+                                        {% endfor %}
+                                    </div>
+                                    <p class="hint"><a href="/shelves">Make a new shelf</a></p>
+                                </div>
+                            {% endif %}
+
+                            <div class="field">
+                                <label class="checkbox"><input type="checkbox" name="is_owned" value="1" {{ user_book.is_owned ?? false ? 'checked' }}> I own a copy</label>
+                            </div>
+
+                            <button class="button accent full" type="submit">Save to my shelves</button>
+                        </form>
+
+                        {% if user_book %}
+                            <form method="post" action="/books/{{ work.id }}/remove" class="remove-form" data-confirm="Take this book off your shelves? Your rating and review will be removed too.">
+                                {{ csrf_field() }}
+                                <button class="link-button danger small" type="submit">Take off my shelves</button>
+                            </form>
+                        {% endif %}
+                    </section>
+                {% endif %}
+            </aside>
+        </div>
+
+        {% if current_user %}
+            {# The review form opens in a modal; app.js wires up the buttons #}
+            <dialog class="review-dialog" id="review-dialog" aria-labelledby="review-dialog-title">
+                <div class="review-dialog-art">
+                    {% include 'partials/frog-typing.twig' %}
+                    <form method="dialog">
+                        <button class="dialog-close" type="submit" aria-label="Close">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                        </button>
+                    </form>
                 </div>
 
-                {% for review in reviews %}
-                    <article class="review">
-                        <div class="review-head">
-                            {{ ui.avatar(review) }}
-                            <div>
-                                <a class="who" href="/people/{{ review.username }}">{{ review.display_name ?: review.username }}</a>
-                                {% if review.rating_half_stars %}<span class="stars" title="{{ review.rating_half_stars|stars_number }} stars">{{ review.rating_half_stars|stars }}</span>{% endif %}
-                                <div class="muted small">{{ review.review_updated_at|time_ago }}</div>
-                            </div>
-                        </div>
-                        <div class="review-body">
-                            {% if review.review_has_spoilers %}
-                                <details class="spoiler">
-                                    <summary>Contains spoilers, tap to read</summary>
-                                    {{ review.review_body|raw }}
-                                </details>
-                            {% else %}
-                                {# Reviews are cleaned by HtmlSanitiser before saving, so raw is safe #}
-                                {{ review.review_body|raw }}
-                            {% endif %}
-                        </div>
-                        <div class="review-foot"><a href="/reviews/{{ review.id }}">{{ icon.draw('chat', 16) }} {{ review.comment_count }} comment{{ review.comment_count == 1 ? '' : 's' }}</a></div>
-                    </article>
-                {% else %}
-                    <div class="empty-state">
-                        {{ icon.draw('chat') }}
-                        No reviews yet. Be the first to say what you thought!
-                    </div>
-                {% endfor %}
-            </section>
+                <form class="review-dialog-body" method="post" action="/books/{{ work.id }}/review">
+                    {{ csrf_field() }}
+                    <span class="eyebrow">{{ icon.draw('chat', 15) }} Your review</span>
+                    <h2 id="review-dialog-title">{{ work.title }}</h2>
 
-            {% if editions %}
-                <section class="card">
-                    <h2>Editions</h2>
-                    <table class="table">
-                        <thead>
-                            <tr><th>Edition</th><th>Publisher</th><th>Published</th><th>ISBN</th></tr>
-                        </thead>
-                        <tbody>
-                            {% for edition in editions %}
-                                <tr>
-                                    <td>{{ edition.physical_format ?: 'Edition' }}{% if edition.page_count %} · {{ edition.page_count }} pages{% endif %}</td>
-                                    <td>{{ edition.publisher ?: '—' }}</td>
-                                    <td>{{ edition.publish_date ?: '—' }}</td>
-                                    <td class="small">{{ edition.isbn_13 ?: edition.isbn_10 ?: '—' }}</td>
-                                </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                </section>
-            {% endif %}
-        </div>
-
-        <aside class="stack">
-            {% if current_user %}
-                <section class="card shelf-panel">
-                    <h3>{{ user_book ? 'On your shelves' : 'Add to your shelves' }}</h3>
-
-                    <form method="post" action="/books/{{ work.id }}/shelf">
-                        {{ csrf_field() }}
-
-                        <fieldset class="status-options">
-                            <legend class="visually-hidden">Reading status</legend>
-                            {% for value, label in {want_to_read: 'Want to read', currently_reading: 'Reading', read: 'Read', did_not_finish: 'Did not finish'} %}
-                                <input type="radio" id="status-{{ value }}" name="status" value="{{ value }}" {{ (user_book.status ?? 'want_to_read') == value ? 'checked' }}>
-                                <label for="status-{{ value }}">{{ label }}</label>
-                            {% endfor %}
-                        </fieldset>
-
-                        <div class="field">
-                            <span class="field-label">Your rating</span>
-                            <div class="star-input" role="radiogroup" aria-label="Rating">
-                                {% for stars in 5..1 %}
-                                    <input type="radio" id="rating-{{ stars }}" name="rating" value="{{ stars * 2 }}" {{ user_book.rating_half_stars is defined and user_book.rating_half_stars == stars * 2 ? 'checked' }}>
-                                    <label for="rating-{{ stars }}" title="{{ stars }} star{{ stars == 1 ? '' : 's' }}">★</label>
-                                {% endfor %}
-                            </div>
-                            <label class="checkbox small"><input type="radio" name="rating" value="" {{ not user_book or not user_book.rating_half_stars ? 'checked' }}> No rating</label>
-                        </div>
-
-                        <div class="form-row">
-                            <div class="field">
-                                <label for="started_on">Started</label>
-                                <input type="date" id="started_on" name="started_on" value="{{ user_book.latest_read.started_on ?? '' }}">
-                            </div>
-                            <div class="field">
-                                <label for="finished_on">Finished</label>
-                                <input type="date" id="finished_on" name="finished_on" value="{{ user_book.latest_read.finished_on ?? '' }}">
-                            </div>
-                        </div>
-
-                        {% if shelves %}
-                            <div class="field">
-                                <span class="field-label">Shelves</span>
-                                <div class="shelf-checks">
-                                    {% for shelf in shelves %}
-                                        <label class="checkbox"><input type="checkbox" name="shelves[]" value="{{ shelf.id }}" {{ user_book and shelf.id in user_book.shelf_ids ? 'checked' }}> {{ shelf.name }}</label>
-                                    {% endfor %}
-                                </div>
-                                <p class="hint"><a href="/shelves">Make a new shelf</a></p>
-                            </div>
-                        {% endif %}
-
-                        <div class="field">
-                            <label class="checkbox"><input type="checkbox" name="is_owned" value="1" {{ user_book.is_owned ?? false ? 'checked' }}> I own a copy</label>
-                        </div>
-
-                        <button class="button" type="submit">Save</button>
-                    </form>
-
-                    {% if user_book %}
-                        <form method="post" action="/books/{{ work.id }}/remove" class="small" style="margin-top: 0.75rem;">
-                            {{ csrf_field() }}
-                            <button class="link-button danger" type="submit">Take off my shelves</button>
-                        </form>
+                    {% if user_book and user_book.rating_half_stars %}
+                        <p class="muted small">You rated it <span class="stars">{{ user_book.rating_half_stars|stars }}</span></p>
                     {% endif %}
-                </section>
 
-                <section class="card">
-                    <h3>{{ user_book and user_book.review_body ? 'Your review' : 'Write a review' }}</h3>
-                    <form method="post" action="/books/{{ work.id }}/review">
-                        {{ csrf_field() }}
-                        <div class="field">
-                            <label class="visually-hidden" for="review">Review</label>
-                            <textarea id="review" name="review" placeholder="What did you think? Leave a blank line between paragraphs.">{{ user_book.review_text ?? '' }}</textarea>
-                        </div>
-                        <div class="field">
-                            <label class="checkbox"><input type="checkbox" name="has_spoilers" value="1" {{ user_book.review_has_spoilers ?? false ? 'checked' }}> Contains spoilers</label>
-                        </div>
-                        <button class="button soft" type="submit">Save review</button>
-                    </form>
-                </section>
-            {% else %}
-                <section class="card">
-                    <h3>Keep track of this book</h3>
-                    <p class="muted">Log in to shelve it, rate it and write a review.</p>
-                    <div class="button-row">
-                        <a class="button" href="/login?next=/books/{{ work.id }}">Log in</a>
-                        <a class="button ghost" href="/register">Join</a>
+                    <div class="field">
+                        <label class="visually-hidden" for="review">Review</label>
+                        <textarea id="review" name="review" rows="8" placeholder="What did you think? Leave a blank line between paragraphs.">{{ user_book.review_text ?? '' }}</textarea>
                     </div>
-                </section>
-            {% endif %}
-        </aside>
+
+                    <div class="dialog-footer">
+                        <label class="checkbox"><input type="checkbox" name="has_spoilers" value="1" {{ user_book.review_has_spoilers ?? false ? 'checked' }}> Contains spoilers</label>
+                        <div class="button-row">
+                            <button class="button ghost" type="submit" formmethod="dialog" formnovalidate>Cancel</button>
+                            <button class="button accent" type="submit">Save review</button>
+                        </div>
+                    </div>
+                </form>
+            </dialog>
+        {% endif %}
     </div>
 {% endblock %}

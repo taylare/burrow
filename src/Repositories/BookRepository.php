@@ -58,6 +58,46 @@ final class BookRepository
         return $work;
     }
 
+    /**
+     * How many readers have this book on each status, for the book page.
+     */
+    public function readerCounts(int $workId): array
+    {
+        $counts = ['want_to_read' => 0, 'currently_reading' => 0, 'read' => 0, 'did_not_finish' => 0];
+        $rows = $this->database->fetchAll(
+            'SELECT status, COUNT(*) AS total FROM user_books WHERE work_id = ? GROUP BY status',
+            [$workId]
+        );
+
+        foreach ($rows as $row) {
+            $counts[$row['status']] = $row['total'];
+        }
+
+        return $counts;
+    }
+
+    /**
+     * How many readers gave each star rating, 5 down to 1, rounding half
+     * stars up. Used for the little bar chart on the book page.
+     */
+    public function ratingDistribution(int $workId): array
+    {
+        $distribution = [5 => 0, 4 => 0, 3 => 0, 2 => 0, 1 => 0];
+        $rows = $this->database->fetchAll(
+            'SELECT CEIL(rating_half_stars / 2) AS stars, COUNT(*) AS total
+             FROM user_books
+             WHERE work_id = ? AND rating_half_stars IS NOT NULL
+             GROUP BY stars',
+            [$workId]
+        );
+
+        foreach ($rows as $row) {
+            $distribution[(int) $row['stars']] = $row['total'];
+        }
+
+        return $distribution;
+    }
+
     public function findWorkIdByOlKey(string $olKey): ?int
     {
         return $this->database->fetchValue('SELECT id FROM works WHERE ol_key = ?', [$olKey]);

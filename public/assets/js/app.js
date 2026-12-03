@@ -45,6 +45,150 @@
     });
 
     // ------------------------------------------------------------------
+    // Modals: buttons with data-dialog-open="id" open that <dialog>
+    // ------------------------------------------------------------------
+
+    document.addEventListener('click', (event) => {
+        const opener = event.target.closest('[data-dialog-open]');
+
+        if (!opener) {
+            return;
+        }
+
+        const dialog = document.getElementById(opener.dataset.dialogOpen);
+
+        if (dialog && typeof dialog.showModal === 'function') {
+            dialog.showModal();
+            dialog.querySelector('textarea, input:not([type="hidden"])')?.focus();
+        }
+    });
+
+    // Clicking the dimmed backdrop (outside the box) closes a modal too
+    document.querySelectorAll('dialog').forEach((dialog) => {
+        dialog.addEventListener('click', (event) => {
+            if (event.target === dialog) {
+                dialog.close();
+            }
+        });
+    });
+
+    // ------------------------------------------------------------------
+    // Book page: take accent colours from the cover image
+    // ------------------------------------------------------------------
+
+    const bookPage = document.querySelector('.book-page[data-cover-src]');
+
+    if (bookPage) {
+        applyCoverColours(bookPage);
+    }
+
+    /**
+     * Load a small copy of the cover, find its most colourful shade and
+     * use it for the page's accents. If the image can't be read (no
+     * network, or the server doesn't allow it), the colours chosen by the
+     * server simply stay as they are.
+     */
+    function applyCoverColours(page) {
+        const image = new Image();
+
+        // Ask for permission to read the pixels; Open Library's covers allow it
+        image.crossOrigin = 'anonymous';
+
+        image.addEventListener('load', () => {
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 24;
+                canvas.height = 36;
+                const context = canvas.getContext('2d', { willReadFrequently: true });
+                context.drawImage(image, 0, 0, canvas.width, canvas.height);
+                const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+                const hsl = mostColourfulShade(pixels);
+
+                if (hsl === null) {
+                    return;
+                }
+
+                // Same hue for all three; only lightness and saturation change
+                const saturation = Math.min(hsl.s, 55);
+                page.style.setProperty('--book-accent', `hsl(${hsl.h} ${saturation}% 42%)`);
+                page.style.setProperty('--book-accent-soft', `hsl(${hsl.h} ${Math.min(saturation, 45)}% 93%)`);
+                page.style.setProperty('--book-accent-deep', `hsl(${hsl.h} ${saturation}% 26%)`);
+            } catch (error) {
+                // A "tainted" canvas means we weren't allowed to read the image; keep the defaults
+            }
+        });
+
+        image.src = page.dataset.coverSrc;
+    }
+
+    /**
+     * Find the cover's main colour. Pixels are sorted into 12 hue buckets
+     * (weighted by how colourful they are), the fullest bucket wins, and
+     * its pixels are averaged. Near-white, near-black and grey pixels
+     * (page edges, text, shadows) are ignored. Picking one bucket matters:
+     * averaging blue and yellow together would give a muddy green.
+     */
+    function mostColourfulShade(pixels) {
+        const buckets = Array.from({ length: 12 }, () => ({ weight: 0, x: 0, y: 0, saturation: 0, count: 0 }));
+
+        for (let index = 0; index < pixels.length; index += 4) {
+            const { h, s, l } = rgbToHsl(pixels[index], pixels[index + 1], pixels[index + 2]);
+
+            if (s < 18 || l < 15 || l > 88) {
+                continue;
+            }
+
+            const bucket = buckets[Math.floor(h / 30) % 12];
+            const radians = (h * Math.PI) / 180;
+
+            // Hues wrap around (359 sits next to 0), so average them as angles
+            bucket.x += Math.cos(radians);
+            bucket.y += Math.sin(radians);
+            bucket.weight += s;
+            bucket.saturation += s;
+            bucket.count++;
+        }
+
+        const best = buckets.reduce((winner, bucket) => (bucket.weight > winner.weight ? bucket : winner));
+
+        if (best.count < 20) {
+            return null;
+        }
+
+        const hue = Math.round(((Math.atan2(best.y, best.x) * 180) / Math.PI + 360) % 360);
+
+        return { h: hue, s: Math.round(best.saturation / best.count) };
+    }
+
+    function rgbToHsl(red, green, blue) {
+        const r = red / 255;
+        const g = green / 255;
+        const b = blue / 255;
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        const lightness = (max + min) / 2;
+        let hue = 0;
+        let saturation = 0;
+
+        if (max !== min) {
+            const difference = max - min;
+            saturation = lightness > 0.5 ? difference / (2 - max - min) : difference / (max + min);
+
+            if (max === r) {
+                hue = (g - b) / difference + (g < b ? 6 : 0);
+            } else if (max === g) {
+                hue = (b - r) / difference + 2;
+            } else {
+                hue = (r - g) / difference + 4;
+            }
+
+            hue *= 60;
+        }
+
+        return { h: hue, s: saturation * 100, l: lightness * 100 };
+    }
+
+    // ------------------------------------------------------------------
     // Theme editor
     // ------------------------------------------------------------------
 
