@@ -40,6 +40,19 @@ final class ThemeOptions
         'Caveat' => 'Caveat:wght@500;700',
         'Patrick Hand' => 'Patrick+Hand',
         'Space Mono' => 'Space+Mono:wght@400;700',
+        // Pixel and retro
+        'Press Start 2P' => 'Press+Start+2P',
+        'VT323' => 'VT323',
+        'Silkscreen' => 'Silkscreen:wght@400;700',
+        'Pixelify Sans' => 'Pixelify+Sans:wght@400;600;700',
+        // Y2K
+        'Monoton' => 'Monoton',
+        'Comfortaa' => 'Comfortaa:wght@400;600;700',
+        'Bungee' => 'Bungee',
+        // Fantasy and fairytale
+        'Cinzel Decorative' => 'Cinzel+Decorative:wght@400;700',
+        'Cinzel' => 'Cinzel:wght@400;600',
+        'IM Fell English' => 'IM+Fell+English:ital@0;1',
     ];
 
     private const MAX_TEXT_LENGTH = 300;

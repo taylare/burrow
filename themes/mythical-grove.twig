@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ user.name }} · the mythical grove</title>
+
+    {# An enchanted library at night: parchment, gold leaf and drifting fairy lights #}
+    <meta name="color:Night" content="#13322e">
+    <meta name="color:Deep Night" content="#0a1d1b">
+    <meta name="color:Parchment" content="#f3e7c9">
+    <meta name="color:Gold" content="#d6ad55">
+    <meta name="color:Ink" content="#3a2a17">
+    <meta name="color:Glow" content="#bff5d8">
+    <meta name="text:Title" content="Keeper of Tales">
+    <meta name="text:Tagline" content="here be dragons, and also a great many books">
+    <meta name="font:Heading Font" content="Cinzel Decorative">
+    <meta name="font:Body Font" content="IM Fell English">
+    <meta name="if:Show Fairy Lights" content="1">
+    <meta name="if:Show Wishlist" content="1">
+
+    {{ font_links|raw }}
+
+    <style>
+        :root {
+            --night: {{ options.color.night }};
+            --deep: {{ options.color.deep_night }};
+            --parchment: {{ options.color.parchment }};
+            --gold: {{ options.color.gold }};
+            --ink: {{ options.color.ink }};
+            --glow: {{ options.color.glow }};
+            --heading: "{{ options.font.heading_font }}", Georgia, serif;
+            --body: "{{ options.font.body_font }}", Georgia, serif;
+        }
+
+        * { box-sizing: border-box; }
+
+        /* the page behind the body stays night-coloured on long pages */
+        html { background: var(--deep); }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--parchment);
+            font-family: var(--body);
+            font-size: 18px;
+            line-height: 1.6;
+            background:
+                radial-gradient(ellipse at 50% -10%, color-mix(in srgb, var(--glow) 25%, transparent), transparent 55%),
+                radial-gradient(ellipse at 10% 100%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 50%),
+                linear-gradient(var(--night), var(--deep));
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        a { color: var(--gold); }
+
+        /* glowing motes of fairy light drifting upward */
+        .motes i {
+            position: fixed;
+            bottom: -20px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--glow);
+            box-shadow: 0 0 10px 3px color-mix(in srgb, var(--glow) 70%, transparent);
+            animation: rise 16s linear infinite;
+            pointer-events: none;
+        }
+
+        .motes i:nth-child(1) { left: 8%; animation-duration: 18s; }
+        .motes i:nth-child(2) { left: 22%; animation-duration: 14s; animation-delay: -6s; }
+        .motes i:nth-child(3) { left: 41%; animation-duration: 20s; animation-delay: -12s; width: 4px; height: 4px; }
+        .motes i:nth-child(4) { left: 63%; animation-duration: 15s; animation-delay: -3s; }
+        .motes i:nth-child(5) { left: 78%; animation-duration: 19s; animation-delay: -9s; width: 4px; height: 4px; }
+        .motes i:nth-child(6) { left: 92%; animation-duration: 17s; animation-delay: -14s; }
+
+        @keyframes rise {
+            0% { transform: translate(0, 0); opacity: 0; }
+            10% { opacity: 1; }
+            50% { transform: translate(30px, -50vh); }
+            90% { opacity: 1; }
+            100% { transform: translate(-20px, -105vh); opacity: 0; }
+        }
+
+        .page { max-width: 960px; margin: 0 auto; padding: 56px 20px 80px; position: relative; z-index: 1; }
+
+        header { text-align: center; margin-bottom: 48px; }
+
+        /* the reader's initial set in a gold diamond crest */
+        .crest {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 26px;
+            display: grid;
+            place-items: center;
+            transform: rotate(45deg);
+            border: 2px solid var(--gold);
+            outline: 1px solid color-mix(in srgb, var(--gold) 50%, transparent);
+            outline-offset: 6px;
+            background: radial-gradient(circle, color-mix(in srgb, var(--gold) 25%, var(--night)), var(--night));
+            box-shadow: 0 0 30px color-mix(in srgb, var(--gold) 35%, transparent);
+        }
+
+        .crest span {
+            transform: rotate(-45deg);
+            font-family: var(--heading);
+            font-size: 38px;
+            color: var(--gold);
+        }
+
+        .eyebrow {
+            font-family: var(--heading);
+            font-size: 13px;
+            letter-spacing: .3em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        h1 {
+            font-family: var(--heading);
+            font-weight: 700;
+            font-size: clamp(36px, 6vw, 58px);
+            line-height: 1.1;
+            margin: 8px 0;
+            color: var(--parchment);
+            text-shadow: 0 0 24px color-mix(in srgb, var(--glow) 35%, transparent);
+        }
+
+        .tagline { font-style: italic; opacity: .85; margin: 0; }
+        .bio { max-width: 560px; margin: 14px auto 0; opacity: .9; }
+        .bio p { margin: 0; }
+
+        /* a little gold divider with a diamond in the middle */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            max-width: 320px;
+            margin: 26px auto 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .divider i {
+            width: 9px;
+            height: 9px;
+            transform: rotate(45deg);
+            background: var(--gold);
+        }
+
+        .stats { display: flex; justify-content: center; gap: 40px; margin-top: 26px; flex-wrap: wrap; }
+        .stats div { text-align: center; font-size: 15px; letter-spacing: .05em; }
+        .stats strong { display: block; font-family: var(--heading); font-size: 30px; color: var(--gold); }
+
+        /* parchment scrolls with a double gold border and corner jewels */
+        .scroll {
+            position: relative;
+            margin-bottom: 34px;
+            padding: 30px 30px 32px;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 0 0, var(--gold) 0 5px, transparent 6px),
+                radial-gradient(circle at 100% 0, var(--gold) 0 5px, transparent 6px),
+                radial-gradient(circle at 0 100%, var(--gold) 0 5px, transparent 6px),
+                radial-gradient(circle at 100% 100%, var(--gold) 0 5px, transparent 6px),
+                radial-gradient(ellipse at 50% 0, rgba(255,255,255,.4), transparent 60%),
+                var(--parchment);
+            border: 2px solid var(--gold);
+            outline: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
+            outline-offset: 5px;
+            box-shadow: 0 20px 40px -20px rgba(0,0,0,.6);
+        }
+
+        h2 {
+            font-family: var(--heading);
+            font-size: 22px;
+            text-align: center;
+            margin: 0 0 22px;
+            color: color-mix(in srgb, var(--ink) 85%, var(--gold));
+        }
+
+        h2::before,
+        h2::after {
+            content: "";
+            display: inline-block;
+            width: 40px;
+            height: 1px;
+            margin: 0 12px;
+            vertical-align: middle;
+            background: var(--gold);
+        }
+
+        .books { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 24px 20px; }
+
+        .book { color: inherit; text-decoration: none; }
+
+        /* tomes with gilded page edges */
+        .tome {
+            aspect-ratio: 2 / 3;
+            border-radius: 2px 6px 6px 2px;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            padding: 10px;
+            text-align: center;
+            font-family: var(--heading);
+            font-size: 12px;
+            line-height: 1.3;
+            color: var(--gold);
+            background:
+                linear-gradient(90deg, rgba(0,0,0,.35), transparent 10%),
+                linear-gradient(160deg, color-mix(in srgb, var(--night) 70%, #3a6b54), var(--deep));
+            border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
+            box-shadow:
+                3px 0 0 -1px #f1d98c,
+                5px 0 0 -1px #d6ad55,
+                0 12px 20px -10px rgba(0,0,0,.6);
+            transition: transform .4s ease, box-shadow .4s ease;
+        }
+
+        .tome img { width: 100%; height: 100%; object-fit: cover; }
+
+        .book:hover .tome {
+            transform: translateY(-6px);
+            box-shadow:
+                3px 0 0 -1px #f1d98c,
+                5px 0 0 -1px #d6ad55,
+                0 0 24px color-mix(in srgb, var(--glow) 60%, transparent),
+                0 18px 24px -10px rgba(0,0,0,.6);
+        }
+
+        .title { font-size: 15px; margin-top: 10px; line-height: 1.25; }
+        .stars { color: #b8862d; font-size: 14px; }
+
+        .tale { padding: 16px 0; border-top: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); }
+        .tale:first-of-type { border-top: 0; padding-top: 0; }
+        .tale h3 { font-family: var(--heading); font-size: 17px; margin: 0 0 4px; }
+        .tale h3 a { color: var(--ink); }
+        .tale p { margin: 4px 0; }
+
+        /* drop cap on each tale, like an illuminated manuscript */
+        .tale p:first-of-type::first-letter {
+            float: left;
+            font-family: var(--heading);
+            font-size: 2.6em;
+            line-height: .9;
+            padding: 4px 6px 0 0;
+            color: #a8772a;
+        }
+
+        footer { text-align: center; font-family: var(--heading); font-size: 14px; letter-spacing: .1em; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .motes i { animation: none; opacity: .6; bottom: auto; top: 40%; }
+        }
+
+        {{ custom_css|raw }}
+    </style>
+</head>
+<body>
+    {% if options.if.show_fairy_lights %}
+        <div class="motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    {% endif %}
+
+    <main class="page">
+        <header>
+            <div class="crest"><span>{{ user.initial }}</span></div>
+            <div class="eyebrow">{{ options.text.title }}</div>
+            <h1>{{ user.name }}</h1>
+            <p class="tagline">{{ options.text.tagline }}</p>
+            {% if user.bio %}<div class="bio">{{ user.bio|raw }}</div>{% endif %}
+            <div class="divider"><i></i></div>
+            <div class="stats">
+                <div><strong>{{ stats.read }}</strong>tales read</div>
+                <div><strong>{{ stats.this_year }}</strong>this year</div>
+                <div><strong>{{ stats.reviews }}</strong>chronicles</div>
+            </div>
+        </header>
+
+        {% if reading %}
+            <section class="scroll">
+                <h2>Upon the Lectern</h2>
+                <div class="books">
+                    {% for book in reading %}
+                        <a class="book" href="{{ book.url }}">
+                            <div class="tome">{% if book.cover %}<img src="{{ book.cover }}" alt="">{% else %}{{ book.title }}{% endif %}</div>
+                            <div class="title">{{ book.title }}</div>
+                        </a>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        <section class="scroll">
+            <h2>The Library</h2>
+            <div class="books">
+                {% for book in read %}
+                    <a class="book" href="{{ book.url }}">
+                        <div class="tome">{% if book.cover %}<img src="{{ book.cover }}" alt="">{% else %}{{ book.title }}{% endif %}</div>
+                        <div class="title">{{ book.title }}</div>
+                        {% if book.rating %}<div class="stars">{{ book.rating|stars }}</div>{% endif %}
+                    </a>
+                {% else %}
+                    <p>The shelves await their first tale.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        {% if reviews %}
+            <section class="scroll">
+                <h2>Chronicles</h2>
+                {% for review in reviews|slice(0, 5) %}
+                    <div class="tale">
+                        <h3><a href="{{ review.url }}">{{ review.title }}</a></h3>
+                        {% if review.rating %}<span class="stars">{{ review.rating|stars }}</span>{% endif %}
+                        {% if review.spoilers %}<p>This chronicle holds secrets. <a href="{{ review.url }}">Read it on {{ site.name }}</a>.</p>{% else %}{{ review.text|raw }}{% endif %}
+                    </div>
+                {% endfor %}
+            </section>
+        {% endif %}
+
+        {% if options.if.show_wishlist and want_to_read %}
+            <section class="scroll">
+                <h2>Quests Yet Undertaken</h2>
+                <div class="books">
+                    {% for book in want_to_read %}
+                        <a class="book" href="{{ book.url }}">
+                            <div class="tome">{% if book.cover %}<img src="{{ book.cover }}" alt="">{% else %}{{ book.title }}{% endif %}</div>
+                            <div class="title">{{ book.title }}</div>
+                        </a>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        <footer><a href="{{ user.profile_url }}">{{ user.name }} on {{ site.name }}</a></footer>
+    </main>
+</body>
+</html>

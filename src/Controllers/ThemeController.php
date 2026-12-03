@@ -209,6 +209,10 @@ final class ThemeController extends Controller
         $colours = array_column(array_filter($theme['option_definitions'], fn (array $option) => $option['type'] === 'color'), 'default');
         $theme['swatches'] = array_slice($colours, 0, 5);
 
+        // Built-in themes have a preview picture in public/assets/img/themes/
+        $previewPath = '/assets/img/themes/' . $theme['slug'] . '.webp';
+        $theme['preview_image'] = $theme['slug'] !== null && is_file(dirname(__DIR__, 2) . '/public' . $previewPath) ? $previewPath : null;
+
         return $theme;
     }
 }

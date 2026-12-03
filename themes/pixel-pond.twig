@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ user.name }} :: pixel pond</title>
+
+    {# 8-bit and cute: pixel fonts, chunky stepped borders, a pixel-art frog #}
+    <meta name="color:Sky" content="#c9ecff">
+    <meta name="color:Grass" content="#9fd67a">
+    <meta name="color:Panel" content="#fff8e7">
+    <meta name="color:Ink" content="#2b2a4c">
+    <meta name="color:Accent" content="#ff7eb6">
+    <meta name="color:Frog" content="#7fc95a">
+    <meta name="text:Tagline" content="press start to read">
+    <meta name="font:Pixel Font" content="Press Start 2P">
+    <meta name="font:Body Font" content="VT323">
+    <meta name="if:Show Pixel Frog" content="1">
+    <meta name="if:Show Want To Read" content="1">
+
+    {{ font_links|raw }}
+
+    <style>
+        :root {
+            --sky: {{ options.color.sky }};
+            --grass: {{ options.color.grass }};
+            --panel: {{ options.color.panel }};
+            --ink: {{ options.color.ink }};
+            --accent: {{ options.color.accent }};
+            --pixel-frog: {{ options.color.frog }};
+            --pixel-outline: #2f5a2a;
+            --pixel-belly: #e3f6c8;
+            --pixel-blush: #ff9eb5;
+            --pixel-font: "{{ options.font.pixel_font }}", monospace;
+            --body-font: "{{ options.font.body_font }}", monospace;
+            --px: 5px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            font-family: var(--body-font);
+            font-size: 22px;
+            line-height: 1.25;
+            /* a sky that fades into a checkered meadow */
+            background:
+                repeating-conic-gradient(color-mix(in srgb, var(--grass) 85%, white) 0 25%, var(--grass) 0 50%) 0 0 / 32px 32px,
+                var(--grass);
+            image-rendering: pixelated;
+        }
+
+        a { color: var(--ink); }
+
+        .sky {
+            background: linear-gradient(var(--sky), color-mix(in srgb, var(--sky) 70%, white));
+            padding: 48px 16px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 8px solid var(--ink);
+        }
+
+        /* blocky clouds drifting across */
+        .cloud {
+            position: absolute;
+            width: 64px;
+            height: 16px;
+            background: #fff;
+            box-shadow: 16px -16px 0 #fff, 32px -16px 0 #fff, 32px 0 0 #fff, 48px 0 0 #fff, -16px 0 0 #fff;
+            animation: cloud 40s linear infinite;
+        }
+
+        .cloud.one { top: 40px; left: -120px; }
+        .cloud.two { top: 110px; left: -120px; animation-duration: 55s; animation-delay: -20s; }
+
+        @keyframes cloud {
+            to { transform: translateX(calc(100vw + 240px)); }
+        }
+
+        /* pixel sparkles that blink on and off */
+        .spark {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            box-shadow: 6px 0 0 #fff, -6px 0 0 #fff, 0 6px 0 #fff, 0 -6px 0 #fff;
+            animation: blink 1.6s steps(1) infinite;
+        }
+
+        .spark.a { top: 30px; right: 18%; }
+        .spark.b { top: 140px; left: 16%; animation-delay: .8s; }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* The pixel frog: one 5px square, copied into every pixel with box-shadow */
+        .frog-wrap {
+            width: calc(14 * var(--px));
+            height: calc(12 * var(--px));
+            margin: 0 auto 20px;
+            animation: hop 2.4s steps(4) infinite;
+        }
+
+        .pixel-frog {
+            width: var(--px);
+            height: var(--px);
+            box-shadow:
+                calc(2 * var(--px)) calc(0 * var(--px)) 0 var(--pixel-outline),
+                calc(3 * var(--px)) calc(0 * var(--px)) 0 var(--pixel-outline),
+                calc(4 * var(--px)) calc(0 * var(--px)) 0 var(--pixel-outline),
+                calc(9 * var(--px)) calc(0 * var(--px)) 0 var(--pixel-outline),
+                calc(10 * var(--px)) calc(0 * var(--px)) 0 var(--pixel-outline),
+                calc(11 * var(--px)) calc(0 * var(--px)) 0 var(--pixel-outline),
+                calc(1 * var(--px)) calc(1 * var(--px)) 0 var(--pixel-outline),
+                calc(2 * var(--px)) calc(1 * var(--px)) 0 #ffffff,
+                calc(3 * var(--px)) calc(1 * var(--px)) 0 #ffffff,
+                calc(4 * var(--px)) calc(1 * var(--px)) 0 #1d2a1b,
+                calc(5 * var(--px)) calc(1 * var(--px)) 0 var(--pixel-outline),
+                calc(8 * var(--px)) calc(1 * var(--px)) 0 var(--pixel-outline),
+                calc(9 * var(--px)) calc(1 * var(--px)) 0 #ffffff,
+                calc(10 * var(--px)) calc(1 * var(--px)) 0 #ffffff,
+                calc(11 * var(--px)) calc(1 * var(--px)) 0 #1d2a1b,
+                calc(12 * var(--px)) calc(1 * var(--px)) 0 var(--pixel-outline),
+                calc(1 * var(--px)) calc(2 * var(--px)) 0 var(--pixel-outline),
+                calc(2 * var(--px)) calc(2 * var(--px)) 0 #ffffff,
+                calc(3 * var(--px)) calc(2 * var(--px)) 0 #1d2a1b,
+                calc(4 * var(--px)) calc(2 * var(--px)) 0 #1d2a1b,
+                calc(5 * var(--px)) calc(2 * var(--px)) 0 var(--pixel-outline),
+                calc(6 * var(--px)) calc(2 * var(--px)) 0 var(--pixel-outline),
+                calc(7 * var(--px)) calc(2 * var(--px)) 0 var(--pixel-outline),
+                calc(8 * var(--px)) calc(2 * var(--px)) 0 var(--pixel-outline),
+                calc(9 * var(--px)) calc(2 * var(--px)) 0 #ffffff,
+                calc(10 * var(--px)) calc(2 * var(--px)) 0 #1d2a1b,
+                calc(11 * var(--px)) calc(2 * var(--px)) 0 #1d2a1b,
+                calc(12 * var(--px)) calc(2 * var(--px)) 0 var(--pixel-outline),
+                calc(0 * var(--px)) calc(3 * var(--px)) 0 var(--pixel-outline),
+                calc(1 * var(--px)) calc(3 * var(--px)) 0 var(--pixel-frog),
+                calc(2 * var(--px)) calc(3 * var(--px)) 0 var(--pixel-frog),
+                calc(3 * var(--px)) calc(3 * var(--px)) 0 var(--pixel-frog),
+                calc(4 * var(--px)) calc(3 * var(--px)) 0 var(--pixel-frog),
+                calc(5 * var(--px)) calc(3 * var(--px)) 0 var(--pixel-frog),
+                calc(6 * var(--px)) calc(3 * var(--px)) 0 var(--pixel-frog),
+                calc(7 * var(--px)) calc(3 * var(--px)) 0 var(--pixel-frog),
+                calc(8 * var(--px)) calc(3 * var(--px)) 0 var(--pixel-frog),
+                calc(9 * var(--px)) calc(3 * var(--px)) 0 var(--pixel-frog),
+                calc(10 * var(--px)) calc(3 * var(--px)) 0 var(--pixel-frog),
+                calc(11 * var(--px)) calc(3 * var(--px)) 0 var(--pixel-frog),
+                calc(12 * var(--px)) calc(3 * var(--px)) 0 var(--pixel-frog),
+                calc(13 * var(--px)) calc(3 * var(--px)) 0 var(--pixel-outline),
+                calc(0 * var(--px)) calc(4 * var(--px)) 0 var(--pixel-outline),
+                calc(1 * var(--px)) calc(4 * var(--px)) 0 var(--pixel-frog),
+                calc(2 * var(--px)) calc(4 * var(--px)) 0 var(--pixel-blush),
+                calc(3 * var(--px)) calc(4 * var(--px)) 0 var(--pixel-blush),
+                calc(4 * var(--px)) calc(4 * var(--px)) 0 var(--pixel-frog),
+                calc(5 * var(--px)) calc(4 * var(--px)) 0 var(--pixel-frog),
+                calc(6 * var(--px)) calc(4 * var(--px)) 0 #1d2a1b,
+                calc(7 * var(--px)) calc(4 * var(--px)) 0 #1d2a1b,
+                calc(8 * var(--px)) calc(4 * var(--px)) 0 var(--pixel-frog),
+                calc(9 * var(--px)) calc(4 * var(--px)) 0 var(--pixel-frog),
+                calc(10 * var(--px)) calc(4 * var(--px)) 0 var(--pixel-blush),
+                calc(11 * var(--px)) calc(4 * var(--px)) 0 var(--pixel-blush),
+                calc(12 * var(--px)) calc(4 * var(--px)) 0 var(--pixel-frog),
+                calc(13 * var(--px)) calc(4 * var(--px)) 0 var(--pixel-outline),
+                calc(0 * var(--px)) calc(5 * var(--px)) 0 var(--pixel-outline),
+                calc(1 * var(--px)) calc(5 * var(--px)) 0 var(--pixel-frog),
+                calc(2 * var(--px)) calc(5 * var(--px)) 0 var(--pixel-frog),
+                calc(3 * var(--px)) calc(5 * var(--px)) 0 var(--pixel-frog),
+                calc(4 * var(--px)) calc(5 * var(--px)) 0 var(--pixel-frog),
+                calc(5 * var(--px)) calc(5 * var(--px)) 0 var(--pixel-frog),
+                calc(6 * var(--px)) calc(5 * var(--px)) 0 var(--pixel-frog),
+                calc(7 * var(--px)) calc(5 * var(--px)) 0 var(--pixel-frog),
+                calc(8 * var(--px)) calc(5 * var(--px)) 0 var(--pixel-frog),
+                calc(9 * var(--px)) calc(5 * var(--px)) 0 var(--pixel-frog),
+                calc(10 * var(--px)) calc(5 * var(--px)) 0 var(--pixel-frog),
+                calc(11 * var(--px)) calc(5 * var(--px)) 0 var(--pixel-frog),
+                calc(12 * var(--px)) calc(5 * var(--px)) 0 var(--pixel-frog),
+                calc(13 * var(--px)) calc(5 * var(--px)) 0 var(--pixel-outline),
+                calc(0 * var(--px)) calc(6 * var(--px)) 0 var(--pixel-outline),
+                calc(1 * var(--px)) calc(6 * var(--px)) 0 var(--pixel-frog),
+                calc(2 * var(--px)) calc(6 * var(--px)) 0 var(--pixel-frog),
+                calc(3 * var(--px)) calc(6 * var(--px)) 0 var(--pixel-belly),
+                calc(4 * var(--px)) calc(6 * var(--px)) 0 var(--pixel-belly),
+                calc(5 * var(--px)) calc(6 * var(--px)) 0 var(--pixel-belly),
+                calc(6 * var(--px)) calc(6 * var(--px)) 0 var(--pixel-belly),
+                calc(7 * var(--px)) calc(6 * var(--px)) 0 var(--pixel-belly),
+                calc(8 * var(--px)) calc(6 * var(--px)) 0 var(--pixel-belly),
+                calc(9 * var(--px)) calc(6 * var(--px)) 0 var(--pixel-belly),
+                calc(10 * var(--px)) calc(6 * var(--px)) 0 var(--pixel-belly),
+                calc(11 * var(--px)) calc(6 * var(--px)) 0 var(--pixel-frog),
+                calc(12 * var(--px)) calc(6 * var(--px)) 0 var(--pixel-frog),
+                calc(13 * var(--px)) calc(6 * var(--px)) 0 var(--pixel-outline),
+                calc(0 * var(--px)) calc(7 * var(--px)) 0 var(--pixel-outline),
+                calc(1 * var(--px)) calc(7 * var(--px)) 0 var(--pixel-frog),
+                calc(2 * var(--px)) calc(7 * var(--px)) 0 var(--pixel-belly),
+                calc(3 * var(--px)) calc(7 * var(--px)) 0 var(--pixel-belly),
+                calc(4 * var(--px)) calc(7 * var(--px)) 0 var(--pixel-belly),
+                calc(5 * var(--px)) calc(7 * var(--px)) 0 var(--pixel-belly),
+                calc(6 * var(--px)) calc(7 * var(--px)) 0 var(--pixel-belly),
+                calc(7 * var(--px)) calc(7 * var(--px)) 0 var(--pixel-belly),
+                calc(8 * var(--px)) calc(7 * var(--px)) 0 var(--pixel-belly),
+                calc(9 * var(--px)) calc(7 * var(--px)) 0 var(--pixel-belly),
+                calc(10 * var(--px)) calc(7 * var(--px)) 0 var(--pixel-belly),
+                calc(11 * var(--px)) calc(7 * var(--px)) 0 var(--pixel-belly),
+                calc(12 * var(--px)) calc(7 * var(--px)) 0 var(--pixel-frog),
+                calc(13 * var(--px)) calc(7 * var(--px)) 0 var(--pixel-outline),
+                calc(0 * var(--px)) calc(8 * var(--px)) 0 var(--pixel-outline),
+                calc(1 * var(--px)) calc(8 * var(--px)) 0 var(--pixel-frog),
+                calc(2 * var(--px)) calc(8 * var(--px)) 0 var(--pixel-belly),
+                calc(3 * var(--px)) calc(8 * var(--px)) 0 var(--pixel-belly),
+                calc(4 * var(--px)) calc(8 * var(--px)) 0 var(--pixel-belly),
+                calc(5 * var(--px)) calc(8 * var(--px)) 0 var(--pixel-belly),
+                calc(6 * var(--px)) calc(8 * var(--px)) 0 var(--pixel-belly),
+                calc(7 * var(--px)) calc(8 * var(--px)) 0 var(--pixel-belly),
+                calc(8 * var(--px)) calc(8 * var(--px)) 0 var(--pixel-belly),
+                calc(9 * var(--px)) calc(8 * var(--px)) 0 var(--pixel-belly),
+                calc(10 * var(--px)) calc(8 * var(--px)) 0 var(--pixel-belly),
+                calc(11 * var(--px)) calc(8 * var(--px)) 0 var(--pixel-belly),
+                calc(12 * var(--px)) calc(8 * var(--px)) 0 var(--pixel-frog),
+                calc(13 * var(--px)) calc(8 * var(--px)) 0 var(--pixel-outline),
+                calc(1 * var(--px)) calc(9 * var(--px)) 0 var(--pixel-outline),
+                calc(2 * var(--px)) calc(9 * var(--px)) 0 var(--pixel-frog),
+                calc(3 * var(--px)) calc(9 * var(--px)) 0 var(--pixel-belly),
+                calc(4 * var(--px)) calc(9 * var(--px)) 0 var(--pixel-belly),
+                calc(5 * var(--px)) calc(9 * var(--px)) 0 var(--pixel-belly),
+                calc(6 * var(--px)) calc(9 * var(--px)) 0 var(--pixel-belly),
+                calc(7 * var(--px)) calc(9 * var(--px)) 0 var(--pixel-belly),
+                calc(8 * var(--px)) calc(9 * var(--px)) 0 var(--pixel-belly),
+                calc(9 * var(--px)) calc(9 * var(--px)) 0 var(--pixel-belly),
+                calc(10 * var(--px)) calc(9 * var(--px)) 0 var(--pixel-belly),
+                calc(11 * var(--px)) calc(9 * var(--px)) 0 var(--pixel-frog),
+                calc(12 * var(--px)) calc(9 * var(--px)) 0 var(--pixel-outline),
+                calc(2 * var(--px)) calc(10 * var(--px)) 0 var(--pixel-outline),
+                calc(3 * var(--px)) calc(10 * var(--px)) 0 var(--pixel-outline),
+                calc(4 * var(--px)) calc(10 * var(--px)) 0 var(--pixel-frog),
+                calc(5 * var(--px)) calc(10 * var(--px)) 0 var(--pixel-frog),
+                calc(6 * var(--px)) calc(10 * var(--px)) 0 var(--pixel-outline),
+                calc(7 * var(--px)) calc(10 * var(--px)) 0 var(--pixel-outline),
+                calc(8 * var(--px)) calc(10 * var(--px)) 0 var(--pixel-frog),
+                calc(9 * var(--px)) calc(10 * var(--px)) 0 var(--pixel-frog),
+                calc(10 * var(--px)) calc(10 * var(--px)) 0 var(--pixel-outline),
+                calc(11 * var(--px)) calc(10 * var(--px)) 0 var(--pixel-outline),
+                calc(3 * var(--px)) calc(11 * var(--px)) 0 var(--pixel-outline),
+                calc(4 * var(--px)) calc(11 * var(--px)) 0 var(--pixel-outline),
+                calc(5 * var(--px)) calc(11 * var(--px)) 0 var(--pixel-outline),
+                calc(8 * var(--px)) calc(11 * var(--px)) 0 var(--pixel-outline),
+                calc(9 * var(--px)) calc(11 * var(--px)) 0 var(--pixel-outline),
+                calc(10 * var(--px)) calc(11 * var(--px)) 0 var(--pixel-outline);
+        }
+
+        @keyframes hop {
+            0%, 60%, 100% { transform: translateY(0); }
+            70% { transform: translateY(-14px); }
+            80% { transform: translateY(-20px); }
+            90% { transform: translateY(-8px); }
+        }
+
+        h1, h2 {
+            font-family: var(--pixel-font);
+            font-weight: 400;
+            line-height: 1.4;
+            margin: 0 0 12px;
+        }
+
+        h1 { font-size: 26px; text-shadow: 4px 4px 0 var(--accent); }
+        h2 { font-size: 15px; }
+
+        .tagline {
+            font-family: var(--pixel-font);
+            font-size: 11px;
+            margin: 10px 0 0;
+        }
+
+        /* blinking cursor after the tagline */
+        .tagline::after {
+            content: "";
+            display: inline-block;
+            width: 10px;
+            height: 12px;
+            margin-left: 6px;
+            background: var(--ink);
+            vertical-align: -1px;
+            animation: blink 1s steps(1) infinite;
+        }
+
+        .bio { max-width: 560px; margin: 14px auto 0; }
+        .bio p { margin: 0; }
+
+        .page { max-width: 960px; margin: 0 auto; padding: 32px 16px 64px; }
+
+        /* chunky stepped pixel border, like an old game menu */
+        .panel {
+            background: var(--panel);
+            padding: 22px;
+            margin-bottom: 28px;
+            box-shadow:
+                0 -6px 0 0 var(--ink),
+                0 6px 0 0 var(--ink),
+                -6px 0 0 0 var(--ink),
+                6px 0 0 0 var(--ink),
+                10px 12px 0 0 rgba(0, 0, 0, .18);
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: center;
+        }
+
+        .stat {
+            background: var(--panel);
+            padding: 10px 16px;
+            font-family: var(--pixel-font);
+            font-size: 10px;
+            text-align: center;
+            box-shadow: 0 -4px 0 var(--ink), 0 4px 0 var(--ink), -4px 0 0 var(--ink), 4px 0 0 var(--ink);
+        }
+
+        .stat strong { display: block; font-size: 18px; color: var(--accent); margin-bottom: 6px; text-shadow: 2px 2px 0 var(--ink); }
+
+        .books {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+            gap: 22px 18px;
+        }
+
+        .book { text-decoration: none; }
+
+        .cover {
+            aspect-ratio: 2 / 3;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            text-align: center;
+            font-family: var(--pixel-font);
+            font-size: 8px;
+            line-height: 1.6;
+            color: #fff;
+            text-shadow: 2px 2px 0 var(--ink);
+            box-shadow: 0 -4px 0 var(--ink), 0 4px 0 var(--ink), -4px 0 0 var(--ink), 4px 0 0 var(--ink), 6px 8px 0 rgba(0,0,0,.2);
+            overflow: hidden;
+            transition: transform .15s steps(2);
+        }
+
+        .book:nth-child(3n+2) .cover { background: #8b7cff; }
+        .book:nth-child(3n) .cover { background: #ffb347; }
+
+        .cover img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+        .book:hover .cover { transform: translateY(-6px); }
+        .title { margin-top: 12px; font-size: 18px; line-height: 1.1; }
+
+        /* ratings as little pixel hearts */
+        .hearts { color: var(--accent); font-size: 16px; letter-spacing: 2px; }
+
+        .review { padding: 14px 0; border-top: 4px dashed color-mix(in srgb, var(--ink) 30%, transparent); }
+        .review:first-of-type { border-top: 0; }
+        .review h3 { font-family: var(--pixel-font); font-size: 11px; margin: 0 0 8px; line-height: 1.6; }
+        .review p { margin: 6px 0; }
+
+        footer { text-align: center; font-family: var(--pixel-font); font-size: 10px; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cloud, .spark, .frog-wrap, .tagline::after { animation: none; }
+        }
+
+        {{ custom_css|raw }}
+    </style>
+</head>
+<body>
+    <header class="sky">
+        <span class="cloud one"></span><span class="cloud two"></span>
+        <span class="spark a"></span><span class="spark b"></span>
+
+        {% if options.if.show_pixel_frog %}
+            <div class="frog-wrap" aria-hidden="true"><div class="pixel-frog"></div></div>
+        {% endif %}
+
+        <h1>{{ user.name|upper }}</h1>
+        <p class="tagline">{{ options.text.tagline }}</p>
+        {% if user.bio %}<div class="bio">{{ user.bio|raw }}</div>{% endif %}
+    </header>
+
+    <main class="page">
+        <div class="stats panel">
+            <div class="stat"><strong>{{ stats.read }}</strong>READ</div>
+            <div class="stat"><strong>{{ stats.this_year }}</strong>THIS YEAR</div>
+            <div class="stat"><strong>{{ stats.reading }}</strong>READING</div>
+            <div class="stat"><strong>{{ stats.reviews }}</strong>REVIEWS</div>
+        </div>
+
+        {% if reading %}
+            <section class="panel">
+                <h2>&gt; NOW PLAYING</h2>
+                <div class="books">
+                    {% for book in reading %}
+                        <a class="book" href="{{ book.url }}">
+                            <div class="cover">{% if book.cover %}<img src="{{ book.cover }}" alt="">{% else %}{{ book.title|upper }}{% endif %}</div>
+                            <div class="title">{{ book.title }}</div>
+                        </a>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        <section class="panel">
+            <h2>&gt; LEVELS CLEARED ({{ stats.read }})</h2>
+            <div class="books">
+                {% for book in read %}
+                    <a class="book" href="{{ book.url }}">
+                        <div class="cover">{% if book.cover %}<img src="{{ book.cover }}" alt="">{% else %}{{ book.title|upper }}{% endif %}</div>
+                        <div class="title">{{ book.title }}</div>
+                        {% if book.rating %}<div class="hearts">{% for heart in [1, 2, 3, 4, 5] %}{{ heart <= book.rating ? '♥' : '♡' }}{% endfor %}</div>{% endif %}
+                    </a>
+                {% else %}
+                    <p>NO LEVELS CLEARED YET</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        {% if reviews %}
+            <section class="panel">
+                <h2>&gt; SAVE FILES</h2>
+                {% for review in reviews|slice(0, 5) %}
+                    <div class="review">
+                        <h3><a href="{{ review.url }}">{{ review.title|upper }}</a></h3>
+                        {% if review.spoilers %}<p>!! SPOILERS !! <a href="{{ review.url }}">read on {{ site.name }}</a></p>{% else %}{{ review.text|raw }}{% endif %}
+                    </div>
+                {% endfor %}
+            </section>
+        {% endif %}
+
+        {% if options.if.show_want_to_read and want_to_read %}
+            <section class="panel">
+                <h2>&gt; NEXT QUEST</h2>
+                <div class="books">
+                    {% for book in want_to_read %}
+                        <a class="book" href="{{ book.url }}">
+                            <div class="cover">{% if book.cover %}<img src="{{ book.cover }}" alt="">{% else %}{{ book.title|upper }}{% endif %}</div>
+                            <div class="title">{{ book.title }}</div>
+                        </a>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        <footer><a href="{{ user.profile_url }}">{{ user.name|upper }} ON {{ site.name|upper }}</a></footer>
+    </main>
+</body>
+</html>

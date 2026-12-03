@@ -4573,3 +4573,540 @@ main .grid-2 > *,
 .footer-pip {
     bottom: 92px;
 }
+
+/* ==========================================================================
+   20. Controls
+   Buttons, text fields, selects, checkboxes and radios, redrawn so they
+   feel soft and tactile and match each other. --control-accent lets a
+   page (like a book page) tint them with its own colour.
+   ========================================================================== */
+
+:root {
+    --control-accent: var(--sage-700);
+    --control-accent-soft: var(--sage-100);
+    --control-radius: 12px;
+}
+
+.book-page {
+    --control-accent: var(--book-accent);
+    --control-accent-soft: var(--book-accent-soft);
+}
+
+/* ---- Buttons ---- */
+
+.button {
+    height: 42px;
+    padding: 0 1.2rem;
+    border-radius: var(--control-radius);
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.01em;
+    gap: 0.5rem;
+    border: 0;
+    color: #fff;
+    background: linear-gradient(180deg, #5e8a4f 0%, var(--sage-700) 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.12),
+        0 1px 2px rgba(29, 42, 27, 0.2),
+        0 6px 14px -8px rgba(66, 104, 56, 0.7);
+}
+
+.button:hover {
+    color: #fff;
+    background: linear-gradient(180deg, #557f46 0%, var(--sage-800) 100%);
+    transform: translateY(-1px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.14),
+        0 2px 4px rgba(29, 42, 27, 0.2),
+        0 12px 22px -10px rgba(66, 104, 56, 0.8);
+}
+
+.button:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18);
+}
+
+.button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px color-mix(in srgb, var(--control-accent) 55%, transparent);
+}
+
+.button .icon {
+    transition: transform 0.35s var(--spring);
+}
+
+.button:hover .icon {
+    transform: scale(1.12) rotate(-6deg);
+}
+
+/* Secondary: white, with a soft edge */
+.button.ghost {
+    color: var(--ink);
+    background: linear-gradient(180deg, #ffffff, #f8f6ef);
+    box-shadow:
+        inset 0 0 0 1px var(--line-strong),
+        inset 0 -2px 0 rgba(29, 42, 27, 0.05),
+        0 1px 2px rgba(29, 42, 27, 0.06);
+}
+
+.button.ghost:hover {
+    color: var(--ink);
+    background: #fff;
+    box-shadow:
+        inset 0 0 0 1px color-mix(in srgb, var(--control-accent) 45%, var(--line-strong)),
+        0 8px 16px -10px rgba(29, 42, 27, 0.35);
+}
+
+/* Tinted: for quieter actions */
+.button.soft {
+    color: color-mix(in srgb, var(--control-accent) 80%, #000);
+    background: var(--control-accent-soft);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--control-accent) 18%, transparent);
+}
+
+.button.soft:hover {
+    color: color-mix(in srgb, var(--control-accent) 85%, #000);
+    background: color-mix(in srgb, var(--control-accent-soft) 75%, var(--control-accent));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--control-accent) 30%, transparent), 0 8px 16px -10px rgba(29, 42, 27, 0.3);
+}
+
+.button.accent {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--book-accent, var(--sage-600)) 88%, #fff), var(--book-accent, var(--sage-700)));
+}
+
+.button.accent:hover {
+    background: linear-gradient(180deg, var(--book-accent, var(--sage-700)), var(--book-accent-deep, var(--sage-800)));
+}
+
+.button.rose {
+    background: linear-gradient(180deg, #db7a65, var(--rose));
+}
+
+.button.small {
+    height: 34px;
+    padding: 0 0.85rem;
+    font-size: 0.82rem;
+    border-radius: 10px;
+}
+
+.button.large {
+    height: 50px;
+    padding: 0 1.6rem;
+    font-size: 1rem;
+    border-radius: 14px;
+}
+
+.link-button {
+    border-radius: 6px;
+    padding: 0.1rem 0.25rem;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.link-button:hover {
+    background: rgba(29, 42, 27, 0.05);
+}
+
+.link-button.danger:hover {
+    background: var(--rose-soft);
+}
+
+/* ---- Text fields, selects and textareas ---- */
+
+.field label,
+.field-label {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--ink-2);
+    letter-spacing: 0.01em;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="date"],
+input[type="url"],
+select,
+textarea {
+    height: 46px;
+    padding: 0 0.95rem;
+    border: 1.5px solid #e6e1d3;
+    border-radius: var(--control-radius);
+    background: #fcfbf7;
+    font-size: 0.95rem;
+    color: var(--ink);
+    box-shadow: inset 0 1px 2px rgba(29, 42, 27, 0.04);
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+textarea {
+    height: auto;
+    padding: 0.8rem 0.95rem;
+    line-height: 1.6;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: color-mix(in srgb, var(--control-accent) 30%, #e6e1d3);
+    background: #fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--control-accent);
+    box-shadow:
+        0 0 0 4px color-mix(in srgb, var(--control-accent) 16%, transparent),
+        0 6px 16px -10px color-mix(in srgb, var(--control-accent) 60%, transparent);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #aab1a5;
+}
+
+/* Selects get their own chevron */
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.6rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235c7755' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.95rem center;
+    cursor: pointer;
+}
+
+/* Date fields: a quieter calendar icon */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+input[type="date"]:hover::-webkit-calendar-picker-indicator {
+    opacity: 0.9;
+}
+
+/* Search fields: a magnifying glass inside, and a soft round clear button */
+.search-big input[type="search"] {
+    height: 52px;
+    padding-left: 3rem;
+    font-size: 1.02rem;
+    border-radius: 16px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%237b8676' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 1rem center;
+}
+
+.search-big .button {
+    height: 52px;
+    border-radius: 16px;
+    padding: 0 1.5rem;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    background: #dcd7c8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center / 9px no-repeat;
+}
+
+.header-search input[type="search"] {
+    height: 40px;
+    border-color: transparent;
+    background: rgba(29, 42, 27, 0.05);
+    box-shadow: none;
+}
+
+.header-search input[type="search"]:hover {
+    background: rgba(29, 42, 27, 0.07);
+    border-color: transparent;
+}
+
+.header-search input[type="search"]:focus {
+    background: #fff;
+    border-color: var(--sage-500);
+}
+
+/* File picker: the button part looks like one of ours */
+input[type="file"] {
+    font: inherit;
+    font-size: 0.86rem;
+    color: var(--ink-2);
+}
+
+input[type="file"]::file-selector-button {
+    margin-right: 0.75rem;
+    height: 36px;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 800;
+    color: var(--sage-800);
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--line-strong), 0 1px 2px rgba(29, 42, 27, 0.06);
+    cursor: pointer;
+    transition: box-shadow 0.2s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+    box-shadow: inset 0 0 0 1px var(--sage-400), 0 6px 12px -8px rgba(29, 42, 27, 0.4);
+}
+
+/* ---- Checkboxes and radios, drawn from scratch ---- */
+
+input[type="checkbox"],
+input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    display: inline-grid;
+    place-content: center;
+    border: 1.5px solid #d3cdbd;
+    background: #fff;
+    cursor: pointer;
+    box-shadow: inset 0 1px 2px rgba(29, 42, 27, 0.06);
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="checkbox"] {
+    border-radius: 7px;
+}
+
+input[type="radio"] {
+    border-radius: 50%;
+}
+
+input[type="checkbox"]::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    transform: scale(0);
+    transition: transform 0.3s var(--spring);
+}
+
+input[type="radio"]::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    transform: scale(0);
+    transition: transform 0.3s var(--spring);
+}
+
+input[type="checkbox"]:hover,
+input[type="radio"]:hover {
+    border-color: var(--control-accent);
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+    border-color: var(--control-accent);
+    background: var(--control-accent);
+    box-shadow: 0 3px 8px -3px color-mix(in srgb, var(--control-accent) 70%, transparent);
+}
+
+input[type="checkbox"]:checked::before,
+input[type="radio"]:checked::before {
+    transform: scale(1);
+}
+
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--control-accent) 20%, transparent);
+}
+
+.checkbox {
+    gap: 0.6rem;
+    font-weight: 700;
+    color: var(--ink-2);
+}
+
+.checkbox input {
+    width: 20px;
+    height: 20px;
+    accent-color: initial;
+}
+
+/* Hidden inputs behind custom controls stay hidden */
+.star-input input,
+.status-options input,
+.chip input {
+    appearance: auto;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+/* "Clear" rating sits as a small radio chip */
+.clear-rating {
+    gap: 0.4rem;
+}
+
+.clear-rating input {
+    width: 16px;
+    height: 16px;
+}
+
+/* ---- Segmented control and chips ---- */
+
+.status-options {
+    padding: 4px;
+    border-radius: 14px;
+    background: #f4f1e8;
+    border: 0;
+    box-shadow: inset 0 1px 3px rgba(29, 42, 27, 0.08);
+}
+
+.status-options label {
+    border-radius: 10px;
+}
+
+.chip span {
+    height: 34px;
+    padding: 0 0.85rem;
+    border: 0;
+    background: #fff;
+    box-shadow: inset 0 0 0 1.5px #e6e1d3;
+}
+
+.chip span:hover {
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--control-accent) 45%, #e6e1d3);
+}
+
+.chip input:checked + span {
+    background: var(--control-accent-soft);
+    color: color-mix(in srgb, var(--control-accent) 85%, #000);
+    box-shadow: inset 0 0 0 1.5px var(--control-accent);
+}
+
+/* ---- Colour pickers in the theme editor ---- */
+
+.color-field input[type="color"] {
+    width: 44px;
+    height: 32px;
+    padding: 3px;
+    border: 1.5px solid #e6e1d3;
+    border-radius: 10px;
+    background: #fff;
+    transition: transform 0.3s var(--spring), border-color 0.2s ease;
+}
+
+.color-field input[type="color"]:hover {
+    transform: scale(1.08);
+    border-color: var(--sage-400);
+}
+
+.color-field input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.color-field input[type="color"]::-webkit-color-swatch {
+    border: 0;
+    border-radius: 6px;
+}
+
+/* ---- Dropzone ---- */
+
+.dropzone {
+    border-radius: 20px;
+    border: 2px dashed var(--sage-300);
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.9), transparent 60%),
+        var(--sage-50);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.35s var(--spring);
+}
+
+.dropzone:hover,
+.dropzone.is-dragging {
+    transform: scale(1.01);
+}
+
+.dropzone .icon {
+    transition: transform 0.4s var(--spring);
+}
+
+.dropzone:hover .icon {
+    transform: translateY(-3px);
+}
+
+/* Star rating labels are big, even inside a .field (which shrinks labels) */
+.field .star-input label {
+    font-size: 1.65rem;
+    font-weight: 400;
+    color: #ddd7c7;
+    letter-spacing: 0;
+}
+
+.field .star-input label:hover,
+.field .star-input label:hover ~ label,
+.field .star-input input:checked ~ label {
+    color: var(--star);
+}
+
+/* Date fields need a little less padding to fit the whole date */
+input[type="date"] {
+    padding: 0 0.7rem;
+    font-size: 0.9rem;
+}
+
+/* Theme gallery: a real preview of each built-in theme in a little browser frame */
+.theme-preview {
+    position: relative;
+    margin: 0.75rem 0.75rem 0;
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    box-shadow: 0 0 0 1px var(--line), 0 10px 20px -14px rgba(29, 42, 27, 0.5);
+}
+
+.theme-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 1.6s var(--settle), object-position 2.4s var(--settle);
+}
+
+/* Hovering scrolls the preview down a little, like peeking at the page */
+.theme-card:hover .theme-preview img {
+    transform: scale(1.04);
+    object-position: center 30%;
+}
+
+.theme-dots {
+    position: absolute;
+    left: 0.6rem;
+    bottom: 0.6rem;
+    display: flex;
+    gap: 4px;
+    padding: 4px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(4px);
+}
+
+.theme-dots span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(29, 42, 27, 0.15);
+}

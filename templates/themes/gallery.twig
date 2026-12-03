@@ -18,11 +18,20 @@
     <div class="theme-grid">
         {% for theme in themes %}
             <article class="card theme-card">
-                <div class="swatches" aria-hidden="true">
-                    {% for colour in theme.swatches %}
-                        <span style="background: {{ colour }}"></span>
-                    {% endfor %}
-                </div>
+                {% if theme.preview_image %}
+                    <div class="theme-preview">
+                        <img src="{{ theme.preview_image }}" alt="Preview of the {{ theme.name }} theme" loading="lazy">
+                        <div class="theme-dots" aria-hidden="true">
+                            {% for colour in theme.swatches %}<span style="background: {{ colour }}"></span>{% endfor %}
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="swatches" aria-hidden="true">
+                        {% for colour in theme.swatches %}
+                            <span style="background: {{ colour }}"></span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
                 <div class="body">
                     <div class="card-title">
                         <h3>{{ theme.name }}</h3>
