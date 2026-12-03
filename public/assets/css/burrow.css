@@ -4009,3 +4009,11 @@ main .grid-2 > :nth-child(2) {
         opacity: 0.8;
     }
 }
+
+/* Frog typing: rounder body, arms and freckles */
+.frog-typing .frog-skin { fill: #a2c690; }
+.frog-typing .frog-body-fill { fill: #92b980; }
+.frog-typing .frog-shine { fill: #b8d6a7; opacity: 0.6; }
+.frog-typing .frog-freckle { fill: #86ad74; opacity: 0.75; }
+.frog-typing .frog-arm { fill: none; stroke: #98bd87; stroke-width: 10; stroke-linecap: round; }
+.frog-typing .typing-hand { fill: #a2c690; }

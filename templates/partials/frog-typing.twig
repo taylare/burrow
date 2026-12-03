@@ -48,44 +48,58 @@
         <path class="steam steam-2" d="M166 120c-4-6 4-9 0-16"/>
     </g>
 
-    <!-- The frog's shoulders, peeking out either side of the laptop -->
-    <ellipse cx="262" cy="146" rx="74" ry="30" class="frog-skin"/>
+    <!-- The frog's chubby body, rising behind the laptop -->
+    <path d="M194 156c0-30 30-46 68-46s68 16 68 46z" class="frog-body-fill"/>
+    <ellipse cx="216" cy="130" rx="10" ry="6" class="frog-shine"/>
+    <ellipse cx="308" cy="130" rx="10" ry="6" class="frog-shine"/>
 
     <!-- Head, lifted so the face peeks over the laptop -->
     <g transform="translate(0 -14)">
     <g class="typing-head">
-        <ellipse cx="262" cy="96" rx="48" ry="32" class="frog-skin"/>
-        <circle cx="240" cy="72" r="14" class="frog-skin"/>
-        <circle cx="284" cy="72" r="14" class="frog-skin"/>
+        <ellipse cx="262" cy="96" rx="50" ry="33" class="frog-skin"/>
+        <circle cx="240" cy="72" r="15" class="frog-skin"/>
+        <circle cx="284" cy="72" r="15" class="frog-skin"/>
+        <ellipse cx="254" cy="78" rx="22" ry="6" class="frog-shine"/>
 
-        <!-- eyes looking down at the screen; they blink -->
+        <!-- freckles -->
+        <circle cx="256" cy="84" r="2" class="frog-freckle"/>
+        <circle cx="269" cy="83" r="2.4" class="frog-freckle"/>
+        <circle cx="262" cy="89" r="1.5" class="frog-freckle"/>
+
+        <!-- big shiny eyes looking down at the screen; they blink -->
         <g class="typing-eye">
-            <circle cx="240" cy="72" r="9" fill="#fffdf7"/>
+            <circle cx="240" cy="72" r="10" fill="#fffdf7"/>
             <g class="typing-pupil">
-                <circle cx="241" cy="76" r="4.5" fill="#2f3f2d"/>
-                <circle cx="242.5" cy="74.5" r="1.4" fill="#fff"/>
+                <circle cx="241" cy="76" r="6" fill="#26321f"/>
+                <circle cx="243.5" cy="73.5" r="2.2" fill="#fff"/>
+                <circle cx="239" cy="79" r="1" fill="#fff"/>
             </g>
         </g>
         <g class="typing-eye">
-            <circle cx="284" cy="72" r="9" fill="#fffdf7"/>
+            <circle cx="284" cy="72" r="10" fill="#fffdf7"/>
             <g class="typing-pupil">
-                <circle cx="285" cy="76" r="4.5" fill="#2f3f2d"/>
-                <circle cx="286.5" cy="74.5" r="1.4" fill="#fff"/>
+                <circle cx="283" cy="76" r="6" fill="#26321f"/>
+                <circle cx="285.5" cy="73.5" r="2.2" fill="#fff"/>
+                <circle cx="281" cy="79" r="1" fill="#fff"/>
             </g>
         </g>
 
         <!-- round reading glasses -->
         <g class="glasses">
-            <circle cx="240" cy="73" r="12"/>
-            <circle cx="284" cy="73" r="12"/>
-            <path d="M252 73q10-5 20 0"/>
+            <circle cx="240" cy="73" r="13"/>
+            <circle cx="284" cy="73" r="13"/>
+            <path d="M253 73q9-5 18 0"/>
         </g>
 
-        <ellipse cx="228" cy="98" rx="7" ry="4.5" fill="#f2a99c" opacity="0.8"/>
-        <ellipse cx="296" cy="98" rx="7" ry="4.5" fill="#f2a99c" opacity="0.8"/>
-        <path d="M254 101q8 6 16 0" fill="none" stroke="#2f3f2d" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="226" cy="99" rx="8" ry="5" fill="#f4a99b" opacity="0.85"/>
+        <ellipse cx="298" cy="99" rx="8" ry="5" fill="#f4a99b" opacity="0.85"/>
+        <path d="M253 101q4.5 5 9 0q4.5 5 9 0" fill="none" stroke="#2f3f2d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     </g>
+
+    <!-- Short arms reaching round the laptop to the keys -->
+    <path d="M206 132c-12 6-16 14-11 20" class="frog-arm"/>
+    <path d="M318 132c12 6 16 14 11 20" class="frog-arm"/>
 
     <!-- Soft light from the screen falling on the frog's face -->
     <ellipse class="screen-glow" cx="262" cy="102" rx="40" ry="8"/>
@@ -96,8 +110,18 @@
     <rect x="194" y="152" width="136" height="6" rx="3" class="laptop-base"/>
 
     <!-- Hands tapping away -->
-    <circle class="typing-hand hand-left" cx="214" cy="152" r="9" />
-    <circle class="typing-hand hand-right" cx="310" cy="152" r="9" />
+    <g class="typing-hand hand-left">
+        <circle cx="200" cy="152" r="7"/>
+        <circle cx="206.5" cy="147" r="3"/>
+        <circle cx="208" cy="152.5" r="3"/>
+        <circle cx="206" cy="158" r="3"/>
+    </g>
+    <g class="typing-hand hand-right">
+        <circle cx="324" cy="152" r="7"/>
+        <circle cx="317.5" cy="147" r="3"/>
+        <circle cx="316" cy="152.5" r="3"/>
+        <circle cx="318" cy="158" r="3"/>
+    </g>
 
     <!-- Little words, a star and a heart drifting up either side of the frog -->
     <g class="floating-words">

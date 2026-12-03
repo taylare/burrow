@@ -16,6 +16,10 @@
             <stop offset="0.45" stop-color="#ffe680" stop-opacity="0.45"/>
             <stop offset="1" stop-color="#ffe680" stop-opacity="0"/>
         </radialGradient>
+        <linearGradient id="frog-skin" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a2c690"/>
+            <stop offset="1" stop-color="#86ad74"/>
+        </linearGradient>
         <clipPath id="frog-frame">
             <rect width="400" height="340" rx="28"/>
         </clipPath>
@@ -61,51 +65,90 @@
         <!-- Firefly light falling on the book -->
         <circle class="book-glow" cx="182" cy="262" r="70" fill="url(#frog-glow)"/>
 
-        <!-- The frog -->
+        <!-- The frog: a chubby little thing with folded back legs, webbed
+             feet and short arms hugging the book -->
         <g class="frog">
-            <!-- feet -->
-            <ellipse cx="146" cy="306" rx="18" ry="7" fill="#86ab77"/>
-            <ellipse cx="214" cy="306" rx="18" ry="7" fill="#86ab77"/>
+            <!-- back legs, folded up at the sides like big round cushions -->
+            <ellipse cx="140" cy="287" rx="27" ry="21" fill="#88ae77"/>
+            <ellipse cx="220" cy="287" rx="27" ry="21" fill="#88ae77"/>
+            <ellipse cx="133" cy="279" rx="11" ry="6" fill="#a7c995" opacity="0.7"/>
+            <ellipse cx="227" cy="279" rx="11" ry="6" fill="#a7c995" opacity="0.7"/>
 
-            <!-- body and belly -->
-            <ellipse class="frog-body" cx="180" cy="270" rx="50" ry="40" fill="#97ba87"/>
-            <ellipse cx="180" cy="284" rx="31" ry="23" fill="#dbe9cb"/>
+            <!-- webbed feet with three round toes each -->
+            <g fill="#7fa56e">
+                <path d="M110 302c7-6 23-7 35-2 4 2 4 6 0 7-11 3-25 2-35-1-3-1-3-3 0-4z"/>
+                <circle cx="110" cy="304" r="4"/>
+                <circle cx="119" cy="307.5" r="4"/>
+                <circle cx="129.5" cy="308.5" r="4"/>
+                <path d="M250 302c-7-6-23-7-35-2-4 2-4 6 0 7 11 3 25 2 35-1 3-1 3-3 0-4z"/>
+                <circle cx="250" cy="304" r="4"/>
+                <circle cx="241" cy="307.5" r="4"/>
+                <circle cx="230.5" cy="308.5" r="4"/>
+            </g>
 
-            <!-- head -->
-            <ellipse cx="180" cy="228" rx="44" ry="31" fill="#97ba87"/>
-            <circle cx="159" cy="205" r="15" fill="#97ba87"/>
-            <circle cx="201" cy="205" r="15" fill="#97ba87"/>
+            <!-- pear-shaped body and soft belly -->
+            <path class="frog-body" d="M180 234c30 0 48 24 46 52-1 18-20 26-46 26s-45-8-46-26c-2-28 16-52 46-52z" fill="url(#frog-skin)"/>
+            <ellipse cx="180" cy="292" rx="28" ry="19" fill="#e4efd5"/>
 
-            <!-- eyes (they blink) -->
+            <!-- head: wide and round, with two eye domes on top -->
+            <ellipse cx="180" cy="222" rx="48" ry="33" fill="#a2c690"/>
+            <circle cx="156" cy="197" r="16" fill="#a2c690"/>
+            <circle cx="204" cy="197" r="16" fill="#a2c690"/>
+            <ellipse cx="170" cy="204" rx="22" ry="7" fill="#b5d4a4" opacity="0.6"/>
+
+            <!-- freckles -->
+            <g fill="#86ad74" opacity="0.75">
+                <circle cx="173" cy="211" r="2.2"/>
+                <circle cx="187" cy="210" r="2.6"/>
+                <circle cx="180" cy="216" r="1.6"/>
+            </g>
+
+            <!-- big shiny eyes looking down at the book (they blink) -->
             <g class="frog-eye">
-                <circle cx="159" cy="205" r="10" fill="#fffdf7"/>
-                <circle cx="161" cy="208" r="5.5" fill="#2f3f2d"/>
-                <circle cx="163" cy="206" r="1.8" fill="#fff"/>
+                <circle cx="156" cy="198" r="11" fill="#fffdf7"/>
+                <circle cx="157.5" cy="202" r="6.8" fill="#26321f"/>
+                <circle cx="160" cy="199" r="2.5" fill="#fff"/>
+                <circle cx="155" cy="205" r="1.1" fill="#fff"/>
             </g>
             <g class="frog-eye">
-                <circle cx="201" cy="205" r="10" fill="#fffdf7"/>
-                <circle cx="203" cy="208" r="5.5" fill="#2f3f2d"/>
-                <circle cx="205" cy="206" r="1.8" fill="#fff"/>
+                <circle cx="204" cy="198" r="11" fill="#fffdf7"/>
+                <circle cx="202.5" cy="202" r="6.8" fill="#26321f"/>
+                <circle cx="205" cy="199" r="2.5" fill="#fff"/>
+                <circle cx="200" cy="205" r="1.1" fill="#fff"/>
             </g>
 
-            <!-- rosy cheeks and a happy little mouth -->
-            <ellipse cx="149" cy="234" rx="8" ry="5" fill="#f2a99c" opacity="0.75"/>
-            <ellipse cx="211" cy="234" rx="8" ry="5" fill="#f2a99c" opacity="0.75"/>
-            <path d="M170 237q10 8 20 0" fill="none" stroke="#2f3f2d" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- rosy cheeks and a little "w" smile -->
+            <ellipse cx="145" cy="229" rx="9" ry="5.5" fill="#f4a99b" opacity="0.8"/>
+            <ellipse cx="215" cy="229" rx="9" ry="5.5" fill="#f4a99b" opacity="0.8"/>
+            <path d="M171 232q4.5 5 9 0q4.5 5 9 0" fill="none" stroke="#2f3f2d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 
-            <!-- the open book -->
-            <path d="M180 268c-15-8-34-9-48-5v34c14-4 33-3 48 5 15-8 34-9 48-5v-34c-14-4-33-3-48 5z" fill="#b9a9da"/>
-            <path d="M180 265c-14-7-30-8-43-4v30c13-4 29-3 43 4z" fill="#fffaf0"/>
-            <path d="M180 265c14-7 30-8 43-4v30c-13-4-29-3-43 4z" fill="#fffaf0"/>
-            <g stroke="#d9d0bf" stroke-width="1.5" stroke-linecap="round">
-                <path d="M145 270q15-2 28 3M145 277q15-2 28 3M145 284q12-1 22 2M187 273q13-5 28-3M187 280q13-5 28-3"/>
+            <!-- short arms curling round the sides of the book -->
+            <path d="M150 250c-11 7-16 16-13 25" fill="none" stroke="#98bd87" stroke-width="11" stroke-linecap="round"/>
+            <path d="M210 250c11 7 16 16 13 25" fill="none" stroke="#98bd87" stroke-width="11" stroke-linecap="round"/>
+
+            <!-- the open book, held up to read -->
+            <g transform="translate(0 -6)">
+                <path d="M180 268c-15-8-34-9-48-5v34c14-4 33-3 48 5 15-8 34-9 48-5v-34c-14-4-33-3-48 5z" fill="#b9a9da"/>
+                <path d="M180 265c-14-7-30-8-43-4v30c13-4 29-3 43 4z" fill="#fffaf0"/>
+                <path d="M180 265c14-7 30-8 43-4v30c-13-4-29-3-43 4z" fill="#fffaf0"/>
+                <g stroke="#d9d0bf" stroke-width="1.5" stroke-linecap="round">
+                    <path d="M145 270q15-2 28 3M145 277q15-2 28 3M145 284q12-1 22 2M187 273q13-5 28-3M187 280q13-5 28-3"/>
+                </g>
+                <!-- a page that turns every few seconds -->
+                <path class="turning-page" d="M180 265c14-7 30-8 43-4v30c-13-4-29-3-43 4z" fill="#fffdf6" stroke="#e8dfcd" stroke-width="1"/>
             </g>
-            <!-- a page that turns every few seconds -->
-            <path class="turning-page" d="M180 265c14-7 30-8 43-4v30c-13-4-29-3-43 4z" fill="#fffdf6" stroke="#e8dfcd" stroke-width="1"/>
 
-            <!-- little hands holding the book -->
-            <circle cx="136" cy="280" r="8" fill="#97ba87"/>
-            <circle cx="224" cy="280" r="8" fill="#97ba87"/>
+            <!-- hands with tiny round fingers gripping the cover -->
+            <g fill="#a2c690">
+                <circle cx="137" cy="275" r="6.5"/>
+                <circle cx="131" cy="269.5" r="3"/>
+                <circle cx="129.5" cy="276" r="3"/>
+                <circle cx="132" cy="282" r="3"/>
+                <circle cx="223" cy="275" r="6.5"/>
+                <circle cx="229" cy="269.5" r="3"/>
+                <circle cx="230.5" cy="276" r="3"/>
+                <circle cx="228" cy="282" r="3"/>
+            </g>
         </g>
 
         <!-- The firefly -->
