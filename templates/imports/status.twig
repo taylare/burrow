@@ -1,0 +1,21 @@
+{% extends 'layouts/base.twig' %}
+{% import 'partials/icons.twig' as icon %}
+
+{% block title %}Importing…{% endblock %}
+
+{% block content %}
+    <div class="page-heading">
+        <span class="eyebrow">{{ icon.draw('upload', 15) }} Import</span>
+        <h1>Finding your books</h1>
+        <p>We're matching each book from your export to our library. Keep this page open; it only takes a moment.</p>
+    </div>
+
+    <section class="card import-progress" data-import-process="/import/{{ import.id }}/process">
+        {% set percent = counts.total > 0 ? (counts.processed / counts.total * 100)|round : 0 %}
+        <div class="progress"><span style="width: {{ percent }}%"></span></div>
+        <p class="muted" data-progress-text>Matched {{ counts.processed }} of {{ counts.total }} books…</p>
+        <noscript>
+            <p>This page needs JavaScript to keep going. Without it, ask an admin to run <code>php scripts/process-imports.php</code>.</p>
+        </noscript>
+    </section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'layouts/base.twig' %}
+{% import 'partials/macros.twig' as ui %}
+{% import 'partials/icons.twig' as icon %}
+
+{% block title %}Friends{% endblock %}
+
+{% block content %}
+    <div class="page-heading">
+        <h1>What your friends are reading</h1>
+        <p>Books the people you follow have shelved, finished and reviewed.</p>
+    </div>
+
+    <div class="grid-2">
+        <section class="card">
+            {% for item in items %}
+                <div class="feed-item">
+                    {{ ui.avatar(item) }}
+                    <div>
+                        <p class="what">
+                            <a href="/people/{{ item.username }}"><strong>{{ item.display_name ?: item.username }}</strong></a>
+                            {% if item.has_review %}reviewed{% elseif item.status == 'read' %}finished{% elseif item.status == 'currently_reading' %}started reading{% elseif item.status == 'did_not_finish' %}put down{% else %}wants to read{% endif %}
+                            <a href="/books/{{ item.id }}">{{ item.title }}</a>
+                        </p>
+                        {% if item.rating_half_stars %}<span class="stars">{{ item.rating_half_stars|stars }}</span>{% endif %}
+                        <div class="when">{{ item.updated_at|time_ago }}{% if item.has_review %} · <a href="/reviews/{{ item.user_book_id }}">read the review</a>{% endif %}</div>
+                    </div>
+                    <a href="/books/{{ item.id }}">{{ ui.cover(item, 'S') }}</a>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    {{ icon.draw('users') }}
+                    It's quiet in here. Follow some readers and their books will show up.
+                </div>
+            {% endfor %}
+
+            {{ ui.pagination(page, has_more, '/feed') }}
+        </section>
+
+        <aside class="card">
+            <h3>New in the burrow</h3>
+            {% for member in new_members|filter(member => member.id != current_user.id) %}
+                <div class="review-head">
+                    {{ ui.avatar(member) }}
+                    <a href="/people/{{ member.username }}">{{ member.display_name ?: member.username }}</a>
+                </div>
+            {% endfor %}
+        </aside>
+    </div>
+{% endblock %}

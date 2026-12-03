@@ -1,0 +1,113 @@
+{% extends 'layouts/base.twig' %}
+{% import 'partials/icons.twig' as icon %}
+
+{% block title %}Design your page{% endblock %}
+
+{% block content %}
+    <div class="page-heading with-actions">
+        <div>
+            <span class="eyebrow">{{ icon.draw('palette', 15) }} Theme editor</span>
+            <h1>Design your page</h1>
+            <p>Adjust the settings, or edit the HTML directly. Changes show in the preview; press <strong>Publish</strong> when you're happy.</p>
+        </div>
+        <div class="button-row">
+            <a class="button ghost" href="/themes">Browse themes</a>
+            <a class="button ghost" href="{{ live_url }}" target="_blank" rel="noopener">View live page {{ icon.draw('external', 16) }}</a>
+        </div>
+    </div>
+
+    <form id="theme-form" method="post" action="/theme/editor/draft" data-preview-url="{{ preview_url }}">
+        {{ csrf_field() }}
+
+        <div class="editor-toolbar">
+            <div class="status" data-editor-status>
+                <span class="status-dot {{ has_draft ? 'draft' }}"></span>
+                <span data-status-text>{{ has_draft ? 'You have unpublished changes' : 'Up to date with your live page' }}</span>
+                <span class="muted small">· {{ theme.name }}</span>
+            </div>
+            <label class="checkbox small"><input type="checkbox" name="share" value="1" {{ theme.is_public and is_own_copy ? 'checked' }}> Share in the gallery</label>
+            {% if has_draft and is_own_copy %}
+                <button class="button ghost small" type="submit" formaction="/theme/editor/discard" data-confirm="Throw away your unpublished changes?">Discard draft</button>
+            {% endif %}
+            <button class="button soft small" type="submit" data-save-draft>{{ icon.draw('eye', 16) }} Save &amp; preview</button>
+            <button class="button small" type="submit" formaction="/theme/editor/publish">Publish</button>
+        </div>
+
+        <div class="editor-layout">
+            <section class="editor-pane">
+                <div class="editor-tabs" role="tablist">
+                    <button type="button" role="tab" aria-selected="true" aria-controls="panel-options" id="tab-options">{{ icon.draw('sliders', 16) }} Settings</button>
+                    <button type="button" role="tab" aria-selected="false" aria-controls="panel-code" id="tab-code">{{ icon.draw('code', 16) }} HTML</button>
+                    <button type="button" role="tab" aria-selected="false" aria-controls="panel-reference" id="tab-reference">{{ icon.draw('book', 16) }} Reference</button>
+                </div>
+
+                <p class="editor-error" data-editor-error hidden></p>
+
+                {# Settings built from the theme's <meta> option tags #}
+                <div class="editor-panel padded" id="panel-options" role="tabpanel" aria-labelledby="tab-options">
+                    {% set groups = {color: 'Colours', font: 'Fonts', text: 'Text', image: 'Images', if: 'Show or hide'} %}
+                    {% for type, group_label in groups %}
+                        {% set group_options = definitions|filter(option => option.type == type) %}
+                        {% if group_options %}
+                            <div class="option-group">
+                                <h3>{{ group_label }}</h3>
+                                {% for option in group_options %}
+                                    {% set field_name = 'option[' ~ option.type ~ ':' ~ option.key ~ ']' %}
+                                    {% set value = values[option.type][option.key] %}
+                                    {% if type == 'color' %}
+                                        <label class="color-field">{{ option.label }} <input type="color" name="{{ field_name }}" value="{{ value|length == 7 ? value : option.default }}"></label>
+                                    {% elseif type == 'font' %}
+                                        <div class="field">
+                                            <label for="opt-{{ option.key }}">{{ option.label }}</label>
+                                            <select id="opt-{{ option.key }}" name="{{ field_name }}">
+                                                {% for font in fonts %}<option {{ font == value ? 'selected' }}>{{ font }}</option>{% endfor %}
+                                            </select>
+                                        </div>
+                                    {% elseif type == 'if' %}
+                                        <label class="checkbox option-check"><input type="checkbox" name="{{ field_name }}" value="1" {{ value ? 'checked' }}> {{ option.label }}</label>
+                                    {% elseif type == 'image' %}
+                                        <div class="field">
+                                            <label for="opt-{{ option.key }}">{{ option.label }}</label>
+                                            <input id="opt-{{ option.key }}" type="url" name="{{ field_name }}" value="{{ value }}" placeholder="https://…">
+                                            <p class="hint">Paste a link to an image (must start with https://).</p>
+                                        </div>
+                                    {% else %}
+                                        <div class="field">
+                                            <label for="opt-{{ option.key }}">{{ option.label }}</label>
+                                            <input id="opt-{{ option.key }}" type="text" name="{{ field_name }}" value="{{ value }}" maxlength="300">
+                                        </div>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if not definitions %}
+                        <div class="empty-state">
+                            {{ icon.draw('sliders') }}
+                            This theme has no settings. Add some with &lt;meta&gt; tags; see the Reference tab.
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="editor-panel" id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden>
+                    <label class="visually-hidden" for="theme-source">Theme HTML</label>
+                    <textarea id="theme-source" class="code-editor" name="source" spellcheck="false" autocapitalize="off" autocomplete="off">{{ source }}</textarea>
+                </div>
+
+                <div class="editor-panel padded reference" id="panel-reference" role="tabpanel" aria-labelledby="tab-reference" hidden>
+                    {% include 'themes/reference.twig' %}
+                </div>
+            </section>
+
+            <section class="editor-pane">
+                <div class="preview-bar" aria-hidden="true">
+                    <span class="dots"><i></i><i></i><i></i></span>
+                    <span class="address">{{ live_url }}</span>
+                    <span data-preview-label>Preview</span>
+                </div>
+                <iframe class="preview-frame" title="Preview of your page" src="{{ preview_url }}" data-preview-frame></iframe>
+            </section>
+        </div>
+    </form>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'layouts/base.twig' %}
+{% import 'partials/icons.twig' as icon %}
+
+{% block title %}Import from Goodreads{% endblock %}
+
+{% block content %}
+    <div class="page-heading">
+        <span class="eyebrow">{{ icon.draw('upload', 15) }} Import</span>
+        <h1>Bring your Goodreads library</h1>
+        <p>Your shelves, ratings, reviews and read dates come with you. It takes a couple of minutes.</p>
+    </div>
+
+    <div class="grid-2">
+        <section class="card">
+            <h2>Upload your export</h2>
+            <form method="post" action="/import" enctype="multipart/form-data">
+                {{ csrf_field() }}
+                <label class="dropzone">
+                    {{ icon.draw('upload') }}
+                    <strong data-file-name>Drop your CSV here, or click to choose it</strong>
+                    <span class="muted small">The file is called goodreads_library_export.csv</span>
+                    <input type="file" name="export" accept=".csv,text/csv" required>
+                </label>
+                <div class="button-row" style="margin-top: 1.25rem;">
+                    <button class="button large" type="submit">Start import</button>
+                </div>
+            </form>
+        </section>
+
+        <aside class="stack">
+            <section class="card">
+                <h3>Getting your file</h3>
+                <ol class="steps">
+                    <li>On Goodreads, go to <strong>My Books</strong>, then <strong>Import and export</strong> (under Tools, bottom left).</li>
+                    <li>Click <strong>Export Library</strong>. Big libraries take a few minutes.</li>
+                    <li>When the download link appears, save the file and upload it here.</li>
+                </ol>
+                <p class="muted small">Goodreads closed its public API, so the export file is the only way to move your books.</p>
+            </section>
+
+            {% if recent_imports %}
+                <section class="card">
+                    <h3>Your imports</h3>
+                    {% for past in recent_imports %}
+                        <div class="member-row">
+                            <a href="/import/{{ past.id }}">{{ past.created_at|date('j M Y') }}</a>
+                            <span class="pill {{ past.status == 'done' ? 'read' : (past.status == 'failed' ? 'dnf' : 'reading') }}">{{ past.status|replace({'_': ' '})|capitalize }}</span>
+                            <span class="muted small">{{ past.total_rows }} books</span>
+                        </div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        </aside>
+    </div>
+{% endblock %}

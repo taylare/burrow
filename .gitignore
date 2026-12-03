@@ -1,0 +1,17 @@
+# Dependencies are installed with `composer install`
+/vendor/
+
+# Real credentials and keys never go in git; copy config.example.php instead
+/config/config.php
+
+# Uploaded CSVs, Open Library dump files and Twig cache
+/storage/uploads/*
+!/storage/uploads/.gitkeep
+/storage/dumps/
+/storage/cache/
+
+# Editor and OS clutter
+.DS_Store
+.idea/
+.vscode/
+*.log

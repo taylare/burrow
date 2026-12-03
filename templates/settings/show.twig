@@ -1,0 +1,40 @@
+{% extends 'layouts/base.twig' %}
+
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+    <div class="page-heading">
+        <h1>Your profile</h1>
+        <p>This shows on your profile and is available to your theme as <code>user.bio</code>.</p>
+    </div>
+
+    <div class="grid-2">
+        <section class="card">
+            <form method="post" action="/settings">
+                {{ csrf_field() }}
+
+                <div class="field">
+                    <label for="display_name">Display name</label>
+                    <input id="display_name" type="text" name="display_name" value="{{ display_name }}" maxlength="100">
+                </div>
+
+                <div class="field">
+                    <label for="bio">About you</label>
+                    <textarea id="bio" name="bio" maxlength="2000" placeholder="Favourite genres, current obsessions, tea or coffee…">{{ bio_text }}</textarea>
+                    <p class="hint">Blank lines start a new paragraph. Links work too.</p>
+                </div>
+
+                <button class="button" type="submit">Save profile</button>
+            </form>
+        </section>
+
+        <aside class="card">
+            <h3>More</h3>
+            <div class="stack small">
+                <p><a href="/shelves">Manage your shelves</a></p>
+                <p><a href="/theme/editor">Design your page</a></p>
+                <p><a href="/import">Import from Goodreads</a></p>
+            </div>
+        </aside>
+    </div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'layouts/base.twig' %}
+{% import 'partials/icons.twig' as icon %}
+
+{% block title %}{{ status == 404 ? 'Not found' : 'Oops' }}{% endblock %}
+
+{% block content %}
+    <div class="card auth-card error-card">
+        <span class="error-icon">{{ icon.draw(status == 404 ? 'search' : 'alert', 26) }}</span>
+        <span class="eyebrow">Error {{ status }}</span>
+        <h1>{{ status == 404 ? 'Lost in the burrow' : 'Something went wrong' }}</h1>
+        <p class="lede">{{ message }}</p>
+        <a class="button" href="/">Back home</a>
+    </div>
+
+    {% if details is defined and details %}
+        <pre class="card small error-details">{{ details }}</pre>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,53 @@
+{#
+    Reusable bits of markup. Import with:
+    {% import 'partials/macros.twig' as ui %}
+#}
+
+{# A book cover, or a soft coloured board with the title when there's no image #}
+{% macro cover(book, size = 'M') %}
+    {% set tone = book.id is defined ? book.id % 6 : (book.title|length % 6) %}
+    <div class="cover tone-{{ tone }}">
+        {% if book.cover_id %}
+            <img src="{{ cover_url(book.cover_id, size) }}" alt="Cover of {{ book.title }}" loading="lazy">
+        {% else %}
+            <div class="cover-fallback">
+                <span>{{ book.title }}</span>
+                {% if book.author_names is defined and book.author_names %}
+                    <span class="rule"></span>
+                    <small>{{ book.author_names }}</small>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{# A cover with the title and author underneath, linking to the book page #}
+{% macro book_tile(book) %}
+    <a class="book-tile" href="/books/{{ book.id }}">
+        {{ _self.cover(book) }}
+        <div class="title">{{ book.title }}</div>
+        {% if book.author_names is defined %}<div class="author">{{ book.author_names }}</div>{% endif %}
+    </a>
+{% endmacro %}
+
+{# Coloured pill for a reading status #}
+{% macro status_pill(status) %}
+    {% set classes = {want_to_read: 'want', currently_reading: 'reading', read: 'read', did_not_finish: 'dnf'} %}
+    <span class="pill {{ classes[status] ?? '' }}">{{ status|status_label }}</span>
+{% endmacro %}
+
+{# First letter of someone's name in a round badge #}
+{% macro avatar(user, extra_class = '') %}
+    <a class="avatar {{ extra_class }}" href="/people/{{ user.username }}" title="{{ user.display_name ?: user.username }}">{{ (user.display_name ?: user.username)|first|upper }}</a>
+{% endmacro %}
+
+{# Previous / next links. base_url should already contain any filters. #}
+{% macro pagination(page, has_more, base_url) %}
+    {% if page > 1 or has_more %}
+        {% set joiner = '?' in base_url ? '&' : '?' %}
+        <nav class="pagination" aria-label="Pages">
+            {% if page > 1 %}<a class="button soft small" href="{{ base_url }}{{ joiner }}page={{ page - 1 }}">← Previous</a>{% endif %}
+            {% if has_more %}<a class="button soft small" href="{{ base_url }}{{ joiner }}page={{ page + 1 }}">Next →</a>{% endif %}
+        </nav>
+    {% endif %}
+{% endmacro %}

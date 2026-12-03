@@ -1,0 +1,74 @@
+{% extends 'layouts/base.twig' %}
+{% import 'partials/macros.twig' as ui %}
+{% import 'partials/icons.twig' as icon %}
+
+{% block title %}{{ person.display_name ?: person.username }}{% endblock %}
+
+{% block content %}
+    <section class="profile-header">
+        <span class="avatar large">{{ (person.display_name ?: person.username)|first|upper }}</span>
+        <div>
+            <h1>{{ person.display_name ?: person.username }}</h1>
+            <p class="handle">@{{ person.username }} · {{ follow_counts.followers }} follower{{ follow_counts.followers == 1 ? '' : 's' }} · {{ follow_counts.following }} following</p>
+            {% if person.bio %}<div class="bio">{{ person.bio|raw }}</div>{% endif %}
+        </div>
+        <div class="actions">
+            <a class="button" href="{{ profile_url(person.username) }}" target="_blank" rel="noopener">Visit their page {{ icon.draw('external', 16) }}</a>
+            {% if is_me %}
+                <a class="button soft" href="/settings">Edit profile</a>
+            {% elseif current_user %}
+                <form method="post" action="/people/{{ person.username }}/{{ is_following ? 'unfollow' : 'follow' }}">
+                    {{ csrf_field() }}
+                    <button class="button {{ is_following ? 'ghost' : 'rose' }}" type="submit">{% if is_following %}{{ icon.draw('check', 16) }} Following{% else %}{{ icon.draw('plus', 16) }} Follow{% endif %}</button>
+                </form>
+            {% endif %}
+        </div>
+        {% include 'partials/hills.twig' %}
+    </section>
+
+    <div class="stat-row">
+        <div class="stat"><span class="stat-icon">{{ icon.draw('check') }}</span><strong>{{ counts.read }}</strong><span>Read</span></div>
+        <div class="stat"><span class="stat-icon">{{ icon.draw('book') }}</span><strong>{{ counts.currently_reading }}</strong><span>Reading now</span></div>
+        <div class="stat"><span class="stat-icon">{{ icon.draw('sprout') }}</span><strong>{{ counts.want_to_read }}</strong><span>Want to read</span></div>
+        <div class="stat"><span class="stat-icon">{{ icon.draw('chat') }}</span><strong>{{ reviews|length }}</strong><span>Recent reviews</span></div>
+    </div>
+
+    <div class="grid-2">
+        <div class="stack">
+            {% if reading %}
+                <section class="card">
+                    <h2>Reading now</h2>
+                    <div class="book-grid">
+                        {% for book in reading %}{{ ui.book_tile(book) }}{% endfor %}
+                    </div>
+                </section>
+            {% endif %}
+
+            <section class="card">
+                <h2>Recently read</h2>
+                {% if recently_read %}
+                    <div class="book-grid">
+                        {% for book in recently_read %}{{ ui.book_tile(book) }}{% endfor %}
+                    </div>
+                {% else %}
+                    <p class="muted">Nothing finished yet.</p>
+                {% endif %}
+            </section>
+        </div>
+
+        <aside class="card">
+            <h3>Latest reviews</h3>
+            {% for review in reviews %}
+                <article class="review">
+                    <a href="/books/{{ review.id }}"><strong>{{ review.title }}</strong></a>
+                    {% if review.rating_half_stars %}<div class="stars">{{ review.rating_half_stars|stars }}</div>{% endif %}
+                    {% set plain_review = review.review_body|striptags %}
+                    <div class="review-body small">{{ plain_review|slice(0, 140) }}{{ plain_review|length > 140 ? '…' }}</div>
+                    <a class="small" href="/reviews/{{ review.user_book_id }}">Read more</a>
+                </article>
+            {% else %}
+                <p class="muted small">No reviews yet.</p>
+            {% endfor %}
+        </aside>
+    </div>
+{% endblock %}

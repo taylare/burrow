@@ -1,0 +1,104 @@
+{% extends 'layouts/base.twig' %}
+{% import 'partials/macros.twig' as ui %}
+{% import 'partials/icons.twig' as icon %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <section class="welcome banner">
+        <div>
+            <span class="eyebrow">{{ icon.draw('leaf', 15) }} {{ 'now'|date('l j F') }}</span>
+            <h1>Hello, {{ current_user.display_name ?: current_user.username }}</h1>
+            <p>You've finished {{ finished_this_year }} book{{ finished_this_year == 1 ? '' : 's' }} in {{ 'now'|date('Y') }} so far.</p>
+        </div>
+        <a class="button" href="{{ profile_url(current_user.username) }}" target="_blank" rel="noopener">View my page {{ icon.draw('external', 16) }}</a>
+        {% include 'partials/hills.twig' with {tone: 'light'} %}
+    </section>
+
+    <div class="stat-row">
+        <a class="stat" href="/my-books?status=currently_reading"><span class="stat-icon">{{ icon.draw('book') }}</span><strong>{{ counts.currently_reading }}</strong><span>Reading now</span></a>
+        <a class="stat" href="/my-books?status=read"><span class="stat-icon">{{ icon.draw('check') }}</span><strong>{{ counts.read }}</strong><span>Read</span></a>
+        <a class="stat" href="/my-books?status=want_to_read"><span class="stat-icon">{{ icon.draw('sprout') }}</span><strong>{{ counts.want_to_read }}</strong><span>Want to read</span></a>
+        <a class="stat" href="/my-books"><span class="stat-icon">{{ icon.draw('books') }}</span><strong>{{ counts.all }}</strong><span>On your shelves</span></a>
+    </div>
+
+    <div class="grid-2">
+        <div class="stack">
+            <section class="card">
+                <div class="card-title">
+                    <h2>Currently reading</h2>
+                    <a href="/my-books?status=currently_reading">See all</a>
+                </div>
+                {% for book in reading %}
+                    <div class="reading-now">
+                        <a href="/books/{{ book.id }}">{{ ui.cover(book) }}</a>
+                        <div>
+                            <h3><a href="/books/{{ book.id }}">{{ book.title }}</a></h3>
+                            <p class="muted">{{ book.author_names }}</p>
+                            <a class="button soft small" href="/books/{{ book.id }}">Update</a>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        {{ icon.draw('book') }}
+                        Nothing on the go. <a href="/search">Find something to read</a>.
+                    </div>
+                {% endfor %}
+            </section>
+
+            <section class="card">
+                <div class="card-title">
+                    <h2>Up next</h2>
+                    <a href="/my-books?status=want_to_read">Your list</a>
+                </div>
+                {% if up_next %}
+                    <div class="book-grid">
+                        {% for book in up_next %}
+                            {{ ui.book_tile(book) }}
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="muted">Books you mark as "Want to read" will gather here.</p>
+                {% endif %}
+            </section>
+        </div>
+
+        <aside class="stack">
+            <section class="card">
+                <div class="card-title">
+                    <h3>Friends' shelves</h3>
+                    <a href="/feed">All</a>
+                </div>
+                {% for item in feed %}
+                    <div class="feed-item">
+                        {{ ui.avatar(item) }}
+                        <div>
+                            <p class="what"><strong>{{ item.display_name ?: item.username }}</strong>
+                                {% if item.has_review %}reviewed{% elseif item.status == 'read' %}finished{% elseif item.status == 'currently_reading' %}started{% else %}wants to read{% endif %}
+                                <a href="/books/{{ item.id }}">{{ item.title }}</a></p>
+                            <span class="when">{{ item.updated_at|time_ago }}</span>
+                        </div>
+                        <a href="/books/{{ item.id }}">{{ ui.cover(item, 'S') }}</a>
+                    </div>
+                {% else %}
+                    <p class="muted small">Follow other readers to see what they're up to.</p>
+                    {% for member in new_members|filter(member => member.id != current_user.id) %}
+                        <div class="member-row">
+                            {{ ui.avatar(member) }}
+                            <a href="/people/{{ member.username }}">{{ member.display_name ?: member.username }}</a>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+            </section>
+
+            <section class="card promo">
+                <h3>Make it yours</h3>
+                <p>Change your page's colours, or write your own HTML and CSS from scratch.</p>
+                <div class="button-row">
+                    <a class="button small" href="/theme/editor">{{ icon.draw('palette', 16) }} Theme editor</a>
+                    <a class="button ghost small" href="/import">{{ icon.draw('upload', 16) }} Import</a>
+                </div>
+            </section>
+        </aside>
+    </div>
+{% endblock %}

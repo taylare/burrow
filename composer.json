@@ -1,0 +1,27 @@
+{
+    "name": "taylare/burrow",
+    "description": "A cosy book tracking site where every reader can design their own page.",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.2",
+        "ext-mysqli": "*",
+        "ext-mbstring": "*",
+        "ext-zlib": "*",
+        "twig/twig": "^3.14",
+        "ezyang/htmlpurifier": "^4.17"
+    },
+    "autoload": {
+        "psr-4": {
+            "Burrow\\": "src/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
+    },
+    "scripts": {
+        "serve": "php -S localhost:8080 -t public public/index.php",
+        "lint": "find src public scripts config -name '*.php' -print0 | xargs -0 -n1 php -l"
+    }
+}

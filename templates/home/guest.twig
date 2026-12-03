@@ -1,0 +1,64 @@
+{% extends 'layouts/base.twig' %}
+{% import 'partials/macros.twig' as ui %}
+{% import 'partials/icons.twig' as icon %}
+
+{% block title %}A cosy home for your books{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <div>
+            <span class="eyebrow">{{ icon.draw('leaf', 15) }} Track · Review · Decorate</span>
+            <h1>A quiet little home for <em>every book</em> you read.</h1>
+            <p class="lede">Keep your shelves, rate and review, follow friends, then make your page entirely your own by editing its HTML and CSS.</p>
+            <div class="hero-actions">
+                <a href="/register" class="button large">Create your burrow</a>
+                <a href="/themes" class="button ghost large">Browse themes</a>
+            </div>
+            <p class="hero-note">{{ icon.draw('upload', 16) }} Coming from Goodreads? Bring your whole library across in minutes.</p>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+            <div class="blob"></div>
+            {% include 'partials/hills.twig' %}
+            <span class="sparkle sparkle-1">{{ icon.draw('sparkle', 26) }}</span>
+            <span class="sparkle sparkle-2">{{ icon.draw('sparkle', 18) }}</span>
+            {% for book in popular|slice(0, 3) %}
+                {{ ui.cover(book) }}
+            {% else %}
+                {{ ui.cover({id: 1, title: 'The Wind in the Willows', author_names: 'Kenneth Grahame'}) }}
+                {{ ui.cover({id: 0, title: 'Anne of Green Gables', author_names: 'L. M. Montgomery'}) }}
+                {{ ui.cover({id: 3, title: 'The Secret Garden', author_names: 'Frances Hodgson Burnett'}) }}
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature">
+            <div class="icon-box">{{ icon.draw('books') }}</div>
+            <h3>Millions of books</h3>
+            <p>Built on Open Library's catalogue, with every edition, author and cover we can find.</p>
+        </div>
+        <div class="feature">
+            <div class="icon-box">{{ icon.draw('code') }}</div>
+            <h3>Your page, your code</h3>
+            <p>Pick a theme and tweak its colours, or open the editor and write your own HTML and CSS.</p>
+        </div>
+        <div class="feature">
+            <div class="icon-box">{{ icon.draw('upload') }}</div>
+            <h3>Bring your Goodreads</h3>
+            <p>Upload your export and we'll carry over shelves, ratings, reviews and read dates.</p>
+        </div>
+    </section>
+
+    {% if popular %}
+        <div class="section-title">
+            <h2>Popular in the burrow</h2>
+            <a class="link-arrow" href="/search">Browse all {{ icon.draw('arrow', 16) }}</a>
+        </div>
+        <div class="book-grid">
+            {% for book in popular %}
+                {{ ui.book_tile(book) }}
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

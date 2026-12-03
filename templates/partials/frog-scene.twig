@@ -1,0 +1,120 @@
+{#
+    A little frog reading under a toadstool, with a firefly keeping the
+    pages lit. Purely decorative, so it's hidden from screen readers.
+    The animations live in burrow.css (search for "Frog scene") and switch
+    off for people who've asked their device for reduced motion.
+#}
+<svg class="frog-scene" viewBox="0 0 400 340" aria-hidden="true" focusable="false">
+    <defs>
+        <linearGradient id="frog-dusk" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e3dcf0"/>
+            <stop offset="0.65" stop-color="#f6e4e0"/>
+            <stop offset="1" stop-color="#fbeedd"/>
+        </linearGradient>
+        <radialGradient id="frog-glow">
+            <stop offset="0" stop-color="#fff3b0" stop-opacity="0.95"/>
+            <stop offset="0.45" stop-color="#ffe680" stop-opacity="0.45"/>
+            <stop offset="1" stop-color="#ffe680" stop-opacity="0"/>
+        </radialGradient>
+        <clipPath id="frog-frame">
+            <rect width="400" height="340" rx="28"/>
+        </clipPath>
+    </defs>
+
+    <g clip-path="url(#frog-frame)">
+        <!-- Evening sky -->
+        <rect width="400" height="340" fill="url(#frog-dusk)"/>
+        <circle cx="70" cy="62" r="22" fill="#fffaf0" opacity="0.9"/>
+        <circle cx="62" cy="56" r="20" fill="#e6dff1" opacity="0.55"/>
+
+        <!-- Twinkling sparkles -->
+        <g fill="#fffaf0">
+            <path class="twinkle twinkle-1" d="M130 50l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+            <path class="twinkle twinkle-2" d="M340 60l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z"/>
+            <path class="twinkle twinkle-3" d="M370 130l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z"/>
+            <path class="twinkle twinkle-2" d="M40 150l1.2 3.8 3.8 1.2-3.8 1.2-1.2 3.8-1.2-3.8-3.8-1.2 3.8-1.2z"/>
+        </g>
+
+        <!-- Rolling hill and grass -->
+        <ellipse cx="200" cy="335" rx="250" ry="62" fill="#b8cead"/>
+        <ellipse cx="80" cy="320" rx="110" ry="30" fill="#a9c29f"/>
+        <g stroke="#8fae85" stroke-width="3" stroke-linecap="round" fill="none">
+            <path d="M40 312q4-14 0-24M48 314q8-12 10-22M330 314q-4-14 2-24M338 316q6-10 14-16M300 318q2-10-2-18"/>
+        </g>
+
+        <!-- Toadstool stem -->
+        <path d="M222 306c3-44 5-92 7-128h30c2 36 4 84 7 128z" fill="#f7efdf"/>
+        <path d="M229 178h30c.6 10 1 20 1.4 30-10 4-22 4-32 0z" fill="#ead9c0"/>
+
+        <!-- Toadstool cap -->
+        <path d="M138 184c10-70 62-102 106-102 46 0 96 32 106 102-50 16-162 16-212 0z" fill="#e8907f"/>
+        <path d="M160 150c16-38 48-56 84-58-36 10-62 30-76 62z" fill="#f1ab9c" opacity="0.8"/>
+        <g fill="#fff7ee">
+            <circle cx="192" cy="134" r="12"/>
+            <circle cx="244" cy="106" r="9"/>
+            <circle cx="292" cy="128" r="14"/>
+            <circle cx="324" cy="166" r="7"/>
+            <circle cx="166" cy="170" r="6"/>
+            <circle cx="248" cy="160" r="8"/>
+        </g>
+
+        <!-- Firefly light falling on the book -->
+        <circle class="book-glow" cx="182" cy="262" r="70" fill="url(#frog-glow)"/>
+
+        <!-- The frog -->
+        <g class="frog">
+            <!-- feet -->
+            <ellipse cx="146" cy="306" rx="18" ry="7" fill="#86ab77"/>
+            <ellipse cx="214" cy="306" rx="18" ry="7" fill="#86ab77"/>
+
+            <!-- body and belly -->
+            <ellipse class="frog-body" cx="180" cy="270" rx="50" ry="40" fill="#97ba87"/>
+            <ellipse cx="180" cy="284" rx="31" ry="23" fill="#dbe9cb"/>
+
+            <!-- head -->
+            <ellipse cx="180" cy="228" rx="44" ry="31" fill="#97ba87"/>
+            <circle cx="159" cy="205" r="15" fill="#97ba87"/>
+            <circle cx="201" cy="205" r="15" fill="#97ba87"/>
+
+            <!-- eyes (they blink) -->
+            <g class="frog-eye">
+                <circle cx="159" cy="205" r="10" fill="#fffdf7"/>
+                <circle cx="161" cy="208" r="5.5" fill="#2f3f2d"/>
+                <circle cx="163" cy="206" r="1.8" fill="#fff"/>
+            </g>
+            <g class="frog-eye">
+                <circle cx="201" cy="205" r="10" fill="#fffdf7"/>
+                <circle cx="203" cy="208" r="5.5" fill="#2f3f2d"/>
+                <circle cx="205" cy="206" r="1.8" fill="#fff"/>
+            </g>
+
+            <!-- rosy cheeks and a happy little mouth -->
+            <ellipse cx="149" cy="234" rx="8" ry="5" fill="#f2a99c" opacity="0.75"/>
+            <ellipse cx="211" cy="234" rx="8" ry="5" fill="#f2a99c" opacity="0.75"/>
+            <path d="M170 237q10 8 20 0" fill="none" stroke="#2f3f2d" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- the open book -->
+            <path d="M180 268c-15-8-34-9-48-5v34c14-4 33-3 48 5 15-8 34-9 48-5v-34c-14-4-33-3-48 5z" fill="#b9a9da"/>
+            <path d="M180 265c-14-7-30-8-43-4v30c13-4 29-3 43 4z" fill="#fffaf0"/>
+            <path d="M180 265c14-7 30-8 43-4v30c-13-4-29-3-43 4z" fill="#fffaf0"/>
+            <g stroke="#d9d0bf" stroke-width="1.5" stroke-linecap="round">
+                <path d="M145 270q15-2 28 3M145 277q15-2 28 3M145 284q12-1 22 2M187 273q13-5 28-3M187 280q13-5 28-3"/>
+            </g>
+            <!-- a page that turns every few seconds -->
+            <path class="turning-page" d="M180 265c14-7 30-8 43-4v30c-13-4-29-3-43 4z" fill="#fffdf6" stroke="#e8dfcd" stroke-width="1"/>
+
+            <!-- little hands holding the book -->
+            <circle cx="136" cy="280" r="8" fill="#97ba87"/>
+            <circle cx="224" cy="280" r="8" fill="#97ba87"/>
+        </g>
+
+        <!-- The firefly -->
+        <g class="firefly">
+            <circle class="firefly-glow" cx="0" cy="0" r="22" fill="url(#frog-glow)"/>
+            <ellipse class="firefly-wing firefly-wing-left" cx="-4" cy="-6" rx="5" ry="7" fill="#ffffff" opacity="0.75"/>
+            <ellipse class="firefly-wing firefly-wing-right" cx="4" cy="-6" rx="5" ry="7" fill="#ffffff" opacity="0.75"/>
+            <ellipse cx="0" cy="-1" rx="3.5" ry="4.5" fill="#5e6a5b"/>
+            <circle class="firefly-tail" cx="0" cy="5" r="4" fill="#ffe27a"/>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,70 @@
+{% extends 'layouts/base.twig' %}
+{% import 'partials/macros.twig' as ui %}
+{% import 'partials/icons.twig' as icon %}
+
+{% block title %}Check your import{% endblock %}
+
+{% block content %}
+    <div class="page-heading with-actions">
+        <div>
+            <span class="eyebrow">{{ icon.draw('upload', 15) }} Import</span>
+            <h1>{{ import.status == 'done' ? 'Import finished' : 'Nearly there' }}</h1>
+            <p>{% if import.status == 'done' %}These books are on your shelves now.{% else %}We matched most of your books. Check the few we weren't sure about, then finish.{% endif %}</p>
+        </div>
+        {% if import.status == 'needs_review' %}
+            <form method="post" action="/import/{{ import.id }}/finish">
+                {{ csrf_field() }}
+                <button class="button large" type="submit">{{ icon.draw('check', 18) }} Finish import</button>
+            </form>
+        {% endif %}
+    </div>
+
+    <div class="stat-row import-totals">
+        <div class="stat"><span class="stat-icon">{{ icon.draw('books') }}</span><strong>{{ counts.total }}</strong><span>In your export</span></div>
+        <div class="stat"><span class="stat-icon">{{ icon.draw('check') }}</span><strong>{{ counts.matched }}</strong><span>Matched</span></div>
+        <div class="stat"><span class="stat-icon">{{ icon.draw('search') }}</span><strong>{{ rows|length }}</strong><span>To check</span></div>
+    </div>
+
+    {% if import.status == 'needs_review' %}
+        <section class="card">
+            <div class="card-title">
+                <h2>Books to check</h2>
+                <span class="aside">Unmatched books are skipped unless you pick one</span>
+            </div>
+
+            {% for row in rows %}
+                <div class="match-row" data-match-row data-resolve-url="/import/{{ import.id }}/rows/{{ row.id }}">
+                    <div class="original">
+                        <span class="muted small">From Goodreads</span>
+                        <strong>{{ row.title }}</strong>
+                        <span class="muted">{{ row.author }}</span>
+                        <p class="small" data-match-state>
+                            {% if row.match_status == 'matched_fuzzy' %}Our best guess is below{% else %}We couldn't find this one{% endif %}
+                        </p>
+                    </div>
+                    <div>
+                        {% if row.matched_work_id %}
+                            <div class="match-candidate">
+                                {{ ui.cover({id: row.matched_work_id, title: row.matched_title, cover_id: row.matched_cover_id}, 'S') }}
+                                <div class="info"><strong>{{ row.matched_title }}</strong><div class="muted">{{ (row.match_confidence * 100)|round }}% match</div></div>
+                                <button type="button" class="button small" data-choose-work="{{ row.matched_work_id }}">Yes, this one</button>
+                            </div>
+                        {% endif %}
+                        <div class="match-search">
+                            <label class="visually-hidden" for="match-{{ row.id }}">Search for this book</label>
+                            <input id="match-{{ row.id }}" type="search" value="{{ row.title }}" data-match-query>
+                            <button type="button" class="button ghost small" data-match-search>{{ icon.draw('search', 15) }} Search</button>
+                        </div>
+                        <div data-match-results></div>
+                        <button type="button" class="link-button small" data-skip>Skip this book</button>
+                    </div>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    {{ icon.draw('check') }}
+                    Everything matched. Press <strong>Finish import</strong> to move them onto your shelves.
+                </div>
+            {% endfor %}
+        </section>
+    {% endif %}
+{% endblock %}

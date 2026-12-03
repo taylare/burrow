@@ -1,0 +1,48 @@
+{% extends 'layouts/base.twig' %}
+
+{% block title %}Join Burrow{% endblock %}
+
+{% block content %}
+    <div class="auth-split">
+        <div class="scene-card">
+            {% include 'partials/frog-scene.twig' %}
+            <p class="caption">Every reader deserves a cosy little corner.</p>
+        </div>
+
+        <div class="card auth-card">
+            <h1>Make your burrow</h1>
+            <p class="lede">Free, cosy, and all yours.</p>
+
+            <form method="post" action="/register" novalidate>
+                {{ csrf_field() }}
+
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input id="username" type="text" name="username" value="{{ old.username|default('') }}" autocomplete="username" required pattern="[a-z0-9_]{3,30}" aria-describedby="username-hint">
+                    <p class="hint" id="username-hint">{{ errors.username|default('Lowercase letters, numbers and _ only. It becomes your page\'s address.') }}</p>
+                </div>
+
+                <div class="field">
+                    <label for="display_name">Display name <span class="muted">(optional)</span></label>
+                    <input id="display_name" type="text" name="display_name" value="{{ old.display_name|default('') }}" maxlength="100">
+                </div>
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" name="email" value="{{ old.email|default('') }}" autocomplete="email" required>
+                    {% if errors.email is defined %}<p class="hint">{{ errors.email }}</p>{% endif %}
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" name="password" autocomplete="new-password" required minlength="8">
+                    <p class="hint">{{ errors.password|default('At least 8 characters.') }}</p>
+                </div>
+
+                <button class="button" type="submit">Create my account</button>
+            </form>
+
+            <p class="switch">Already have one? <a href="/login">Log in</a></p>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'layouts/base.twig' %}
+{% import 'partials/macros.twig' as ui %}
+{% import 'partials/icons.twig' as icon %}
+
+{% block title %}My books{% endblock %}
+
+{% block content %}
+    <div class="page-heading with-actions">
+        <div>
+            <h1>{{ active_shelf ? active_shelf.name : (active_status ? active_status|status_label : 'My books') }}</h1>
+            <p>Everything you're reading, have read, and want to read.</p>
+        </div>
+        <div class="button-row">
+            <a class="button soft small" href="/shelves">Manage shelves</a>
+            <a class="button ghost small" href="/import">Import from Goodreads</a>
+        </div>
+    </div>
+
+    <nav class="tabs" aria-label="Filter by status">
+        <a href="/my-books" {{ not active_status and not active_shelf ? 'aria-current="page"' }}>All<span class="count">{{ counts.all }}</span></a>
+        {% for status in ['currently_reading', 'read', 'want_to_read', 'did_not_finish'] %}
+            <a href="/my-books?status={{ status }}" {{ active_status == status ? 'aria-current="page"' }}>{{ status|status_label }}<span class="count">{{ counts[status] }}</span></a>
+        {% endfor %}
+        {% if shelves %}<span class="divider" aria-hidden="true"></span>{% endif %}
+        {% for shelf in shelves %}
+            <a href="/my-books?shelf={{ shelf.id }}" {{ active_shelf and active_shelf.id == shelf.id ? 'aria-current="page"' }}>{{ icon.draw('tag', 15) }} {{ shelf.name }}<span class="count">{{ shelf.book_count }}</span></a>
+        {% endfor %}
+    </nav>
+
+    <div class="card">
+        {% for book in books %}
+            <div class="book-row">
+                <a href="/books/{{ book.id }}">{{ ui.cover(book, 'S') }}</a>
+                <div>
+                    <h3><a href="/books/{{ book.id }}">{{ book.title }}</a></h3>
+                    <div class="meta">{{ book.author_names ?: 'Unknown author' }}</div>
+                    <div class="meta">
+                        {{ ui.status_pill(book.status) }}
+                        {% if book.rating_half_stars %}<span class="stars">{{ book.rating_half_stars|stars }}</span>{% endif %}
+                        {% if book.finished_on %} · finished {{ book.finished_on|date('j M Y') }}{% endif %}
+                        {% if book.has_review %} · <a href="/reviews/{{ book.user_book_id }}">your review</a>{% endif %}
+                    </div>
+                </div>
+                <a class="button soft small" href="/books/{{ book.id }}">Edit</a>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                {{ icon.draw('sprout') }}
+                Nothing here yet. <a href="/search">Find a book</a> or <a href="/import">bring your Goodreads library</a>.
+            </div>
+        {% endfor %}
+    </div>
+
+    {{ ui.pagination(page, has_more, base_url) }}
+{% endblock %}

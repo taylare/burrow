@@ -1,0 +1,61 @@
+{#
+    Everything a theme author can use. Keep this in step with
+    Services\ProfileContextBuilder (the data) and Services\ThemeRenderer
+    (the allowed tags and filters).
+#}
+{% verbatim %}
+<h3>How themes work</h3>
+<p>Your page is a single HTML file using <a href="https://twig.symfony.com/doc/3.x/templates.html" target="_blank" rel="noopener">Twig</a> tags. Print a value with <code>{{ user.name }}</code> and loop with <code>{% for book in read %}…{% endfor %}</code>. Scripts don't run on profile pages, but CSS animations do.</p>
+
+<h3>Settings</h3>
+<p>Add a <code>&lt;meta&gt;</code> tag in the head and it appears in the Settings tab:</p>
+<pre>&lt;meta name="color:Background" content="#f5f2e9"&gt;
+&lt;meta name="font:Heading Font" content="Fraunces"&gt;
+&lt;meta name="text:Tagline" content="my reading nook"&gt;
+&lt;meta name="image:Header Image" content=""&gt;
+&lt;meta name="if:Show Reviews" content="1"&gt;</pre>
+<p>Use them as <code>{{ options.color.background }}</code>, <code>{{ options.font.heading_font }}</code>, <code>{{ options.if.show_reviews }}</code> and so on. Put <code>{{ font_links|raw }}</code> in your head to load the fonts readers pick, and <code>{{ custom_css|raw }}</code> at the end of your styles.</p>
+
+<h3>About you</h3>
+<dl>
+    <dt><code>user.name</code></dt><dd>Display name</dd>
+    <dt><code>user.username</code></dt><dd>Username</dd>
+    <dt><code>user.initial</code></dt><dd>First letter of your name</dd>
+    <dt><code>user.bio|raw</code></dt><dd>Your bio (already cleaned)</dd>
+    <dt><code>user.profile_url</code></dt><dd>Your profile on Burrow</dd>
+</dl>
+
+<h3>Numbers</h3>
+<dl>
+    <dt><code>stats.read</code></dt><dd>Books read</dd>
+    <dt><code>stats.reading</code></dt><dd>Reading now</dd>
+    <dt><code>stats.want_to_read</code></dt><dd>On your list</dd>
+    <dt><code>stats.this_year</code></dt><dd>Finished this year</dd>
+    <dt><code>stats.reviews</code></dt><dd>Reviews written</dd>
+    <dt><code>stats.followers</code>, <code>stats.following</code></dt><dd>Friends</dd>
+</dl>
+
+<h3>Books</h3>
+<dl>
+    <dt><code>reading</code></dt><dd>Currently reading</dd>
+    <dt><code>read</code></dt><dd>Recently finished</dd>
+    <dt><code>want_to_read</code></dt><dd>Your list</dd>
+    <dt><code>shelves</code></dt><dd>Custom shelves, e.g. <code>shelves.favourites.books</code></dd>
+    <dt><code>reviews</code></dt><dd>Recent reviews (<code>title</code>, <code>rating</code>, <code>text|raw</code>, <code>spoilers</code>, <code>url</code>)</dd>
+</dl>
+<p>Each book has <code>title</code>, <code>author</code>, <code>year</code>, <code>cover</code>, <code>cover_large</code>, <code>url</code>, <code>rating</code> and <code>finished</code>. Covers can be empty, so check with <code>{% if book.cover %}</code>.</p>
+
+<h3>Filters</h3>
+<p><code>stars</code> (turns 4.5 into stars), <code>date</code>, <code>upper</code>, <code>lower</code>, <code>title</code>, <code>length</code>, <code>slice</code>, <code>first</code>, <code>last</code>, <code>join</code>, <code>default</code>, <code>striptags</code>, <code>nl2br</code>, <code>number_format</code>, <code>replace</code>, <code>sort</code>, <code>reverse</code>, <code>batch</code>, <code>raw</code>.</p>
+
+<h3>Example</h3>
+<pre>&lt;h2&gt;Reading now&lt;/h2&gt;
+{% for book in reading %}
+  &lt;a href="{{ book.url }}"&gt;
+    {% if book.cover %}&lt;img src="{{ book.cover }}" alt=""&gt;{% endif %}
+    {{ book.title }} by {{ book.author }}
+  &lt;/a&gt;
+{% else %}
+  &lt;p&gt;Nothing right now!&lt;/p&gt;
+{% endfor %}</pre>
+{% endverbatim %}

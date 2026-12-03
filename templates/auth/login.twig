@@ -1,0 +1,36 @@
+{% extends 'layouts/base.twig' %}
+
+{% block title %}Log in{% endblock %}
+
+{% block content %}
+    <div class="auth-split">
+        <div class="scene-card">
+            {% include 'partials/frog-scene.twig' %}
+            <p class="caption">Pip saved your place. Come back and keep reading.</p>
+        </div>
+
+        <div class="card auth-card">
+            <h1>Welcome back</h1>
+            <p class="lede">Your books missed you.</p>
+
+            <form method="post" action="/login">
+                {{ csrf_field() }}
+                <input type="hidden" name="next" value="{{ next }}">
+
+                <div class="field">
+                    <label for="login">Username or email</label>
+                    <input id="login" type="text" name="login" value="{{ login }}" autocomplete="username" required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" name="password" autocomplete="current-password" required>
+                </div>
+
+                <button class="button" type="submit">Log in</button>
+            </form>
+
+            <p class="switch">New here? <a href="/register">Make an account</a></p>
+        </div>
+    </div>
+{% endblock %}

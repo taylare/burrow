@@ -1,0 +1,51 @@
+{% extends 'layouts/base.twig' %}
+{% import 'partials/icons.twig' as icon %}
+
+{% block title %}Your shelves{% endblock %}
+
+{% block content %}
+    <div class="page-heading">
+        <h1>Your shelves</h1>
+        <p>Shelves work like tags: a book can sit on as many as you like, alongside its reading status. Themes can show any shelf on your page.</p>
+    </div>
+
+    <div class="grid-2">
+        <section class="card">
+            {% for shelf in shelves %}
+                <div class="book-row shelf-row">
+                    <span class="shelf-icon">{{ icon.draw('tag', 18) }}</span>
+                    <form class="inline-rename" method="post" action="/shelves/{{ shelf.id }}/rename">
+                        {{ csrf_field() }}
+                        <label class="visually-hidden" for="shelf-{{ shelf.id }}">Shelf name</label>
+                        <input id="shelf-{{ shelf.id }}" type="text" name="name" value="{{ shelf.name }}" maxlength="100">
+                        <button class="button soft small" type="submit">Rename</button>
+                    </form>
+                    <div class="shelf-actions">
+                        <a class="small" href="/my-books?shelf={{ shelf.id }}">{{ shelf.book_count }} book{{ shelf.book_count == 1 ? '' : 's' }}</a>
+                        <form method="post" action="/shelves/{{ shelf.id }}/delete" data-confirm="Delete the shelf &quot;{{ shelf.name }}&quot;? Your books stay on your other shelves.">
+                            {{ csrf_field() }}
+                            <button class="link-button danger small" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    {{ icon.draw('tag') }}
+                    No custom shelves yet.
+                </div>
+            {% endfor %}
+        </section>
+
+        <aside class="card">
+            <h3>New shelf</h3>
+            <form method="post" action="/shelves">
+                {{ csrf_field() }}
+                <div class="field">
+                    <label for="new-shelf">Name</label>
+                    <input id="new-shelf" type="text" name="name" maxlength="100" placeholder="Rainy day reads" required>
+                </div>
+                <button class="button" type="submit">Add shelf</button>
+            </form>
+        </aside>
+    </div>
+{% endblock %}

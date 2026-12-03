@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Burrow{% endblock %} · Burrow</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="icon" href="/assets/img/burrow-logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/burrow.css">
+    <script src="/assets/js/app.js" defer></script>
+</head>
+<body>
+    {% import 'partials/icons.twig' as icon %}
+    <header class="site-header">
+        <div class="container">
+            <a href="/" class="brand" aria-label="Burrow home">
+                {% include 'partials/logo.twig' %}
+                Burrow
+            </a>
+
+            {% set nav_items = current_user
+                ? [['/', 'Home'], ['/my-books', 'My books'], ['/feed', 'Friends'], ['/theme/editor', 'My page'], ['/import', 'Import']]
+                : [['/', 'Home'], ['/search', 'Browse'], ['/themes', 'Themes']] %}
+
+            <nav class="site-nav" aria-label="Main">
+                {% for item in nav_items %}
+                    <a href="{{ item[0] }}" {% if current_path == item[0] %}aria-current="page"{% endif %}>{{ item[1] }}</a>
+                {% endfor %}
+            </nav>
+
+            <form class="header-search" action="/search" method="get" role="search">
+                {{ icon.draw('search', 16) }}
+                <label class="visually-hidden" for="header-q">Search books</label>
+                <input id="header-q" type="search" name="q" placeholder="Find a book or author" value="{{ search_query|default('') }}">
+            </form>
+
+            <div class="header-user">
+                {% if current_user %}
+                    <a href="/people/{{ current_user.username }}" class="avatar" title="Your profile">{{ (current_user.display_name ?: current_user.username)|first|upper }}</a>
+                    <form class="inline-form" method="post" action="/logout">
+                        {{ csrf_field() }}
+                        <button class="link-button small" type="submit">Log out</button>
+                    </form>
+                {% else %}
+                    <a href="/login" class="button ghost small">Log in</a>
+                    <a href="/register" class="button small">Join</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            {% for flash in flashes %}
+                <div class="flash {{ flash.type }}" role="status">
+                    {{ icon.draw(flash.type == 'success' ? 'check' : 'alert') }}
+                    {{ flash.message }}
+                </div>
+            {% endfor %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <a href="/" class="brand">{% include 'partials/logo.twig' %} Burrow</a>
+            <span>A cosy home for your books · Book data from <a href="https://openlibrary.org">Open Library</a></span>
+        </div>
+    </footer>
+</body>
+</html>
