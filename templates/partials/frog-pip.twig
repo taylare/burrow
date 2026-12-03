@@ -17,17 +17,18 @@
 {% set belly = '#ecf5d8' %}
 
 <g class="pip">
-    <!-- little feet with three toes, peeking out at the bottom -->
-    <path d="M140 298c-2 7 2 11 8 10 2 3 7 3 9 0 3 2 8 1 9-4" fill="{{ skin }}" stroke="{{ outline }}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M220 298c2 7-2 11-8 10-2 3-7 3-9 0-3 2-8 1-9-4" fill="{{ skin }}" stroke="{{ outline }}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-
-    <!-- one soft blob for head and body, with two eye bumps on top -->
+    <!-- one soft blob for head and body: two eye bumps on top, round
+         haunches at the sides and little three-toed feet along the bottom -->
     <path class="{{ body_class|default('') }}"
-          d="M132 302c-16 0-22-16-20-34 2-18 8-32 18-42-9-10-5-28 10-31 12-3 21 4 24 12 10-3 22-3 32 0 3-8 12-15 24-12 15 3 19 21 10 31 10 10 16 24 18 42 2 18-4 34-20 34z"
+          d="M180 298c-4 0-8 2-12 4q-2 5-7 4q-3 4-8 1q-4 3-8-1c-7-2-19-2-25-10-10-12-10-34-2-50 4-10 8-16 12-20-9-10-5-28 10-31 12-3 21 4 24 12 10-3 22-3 32 0 3-8 12-15 24-12 15 3 19 21 10 31 4 4 8 10 12 20 8 16 8 38-2 50-6 8-18 8-25 10q-4 4-8 1q-4 3-8-1q-5 1-7-4c-4-2-8-4-12-4z"
           fill="{{ skin }}" stroke="{{ outline }}" stroke-width="3" stroke-linejoin="round"/>
 
     <!-- pale belly -->
-    <ellipse cx="180" cy="272" rx="44" ry="29" fill="{{ belly }}"/>
+    <ellipse cx="180" cy="268" rx="38" ry="28" fill="{{ belly }}"/>
+
+    <!-- curved lines marking the folded back legs -->
+    <path d="M128 288c3-12 13-18 25-14" fill="none" stroke="{{ outline }}" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M232 288c-3-12-13-18-25-14" fill="none" stroke="{{ outline }}" stroke-width="2.6" stroke-linecap="round"/>
 
     <!-- a tiny leaf sprouting from the top of the head -->
     <path d="M180 202v-12" fill="none" stroke="{{ outline }}" stroke-width="2.6" stroke-linecap="round"/>
