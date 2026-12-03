@@ -48,72 +48,10 @@
         <path class="steam steam-2" d="M166 120c-4-6 4-9 0-16"/>
     </g>
 
-    <!-- The frog sits on the desk behind a little laptop. It's the same
-         chibi frog as the login page, scaled down and anchored at its feet. -->
-    <g transform="translate(262 158) scale(0.62) translate(-180 -310)">
-        <!-- folded back legs and webbed feet -->
-        <ellipse cx="140" cy="287" rx="27" ry="21" fill="#88ae77"/>
-        <ellipse cx="220" cy="287" rx="27" ry="21" fill="#88ae77"/>
-        <ellipse cx="133" cy="279" rx="11" ry="6" fill="#a7c995" opacity="0.7"/>
-        <ellipse cx="227" cy="279" rx="11" ry="6" fill="#a7c995" opacity="0.7"/>
-        <g fill="#7fa56e">
-            <path d="M110 302c7-6 23-7 35-2 4 2 4 6 0 7-11 3-25 2-35-1-3-1-3-3 0-4z"/>
-            <circle cx="110" cy="304" r="4"/>
-            <circle cx="119" cy="307.5" r="4"/>
-            <circle cx="129.5" cy="308.5" r="4"/>
-            <path d="M250 302c-7-6-23-7-35-2-4 2-4 6 0 7 11 3 25 2 35-1 3-1 3-3 0-4z"/>
-            <circle cx="250" cy="304" r="4"/>
-            <circle cx="241" cy="307.5" r="4"/>
-            <circle cx="230.5" cy="308.5" r="4"/>
-        </g>
-
-        <!-- body and belly -->
-        <path d="M180 234c30 0 48 24 46 52-1 18-20 26-46 26s-45-8-46-26c-2-28 16-52 46-52z" class="frog-body-fill"/>
-        <ellipse cx="180" cy="292" rx="28" ry="19" fill="#e4efd5"/>
-
-        <!-- arms reaching forward to the keyboard -->
-        <path d="M150 252c-8 10-10 22-6 34" class="frog-arm"/>
-        <path d="M210 252c8 10 10 22 6 34" class="frog-arm"/>
-
-        <!-- head, a little oversized for a chibi look -->
-        <g transform="translate(180 240) scale(1.14) translate(-180 -240)">
-            <g class="typing-head">
-                <ellipse cx="180" cy="222" rx="48" ry="33" class="frog-skin"/>
-                <circle cx="156" cy="197" r="16" class="frog-skin"/>
-                <circle cx="204" cy="197" r="16" class="frog-skin"/>
-                <ellipse cx="170" cy="204" rx="22" ry="7" class="frog-shine"/>
-
-                <!-- tiny leaf sprout -->
-                <path d="M180 192v-8" stroke="#6f9a5f" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M180 186c-1-6-6-9-11-8 1 5 5 8 11 8z" fill="#7fae6c"/>
-                <path d="M180 185c2-5 6-7 10-6-1 4-5 6-10 6z" fill="#93c07f"/>
-
-                <!-- big shiny eyes looking down at the screen; they blink -->
-                <g class="typing-eye">
-                    <circle cx="156" cy="198" r="11" fill="#fffdf7"/>
-                    <g class="typing-pupil">
-                        <circle cx="157.5" cy="203" r="6.8" fill="#26321f"/>
-                        <circle cx="160" cy="200" r="2.5" fill="#fff"/>
-                        <circle cx="155" cy="206" r="1.1" fill="#fff"/>
-                    </g>
-                </g>
-                <g class="typing-eye">
-                    <circle cx="204" cy="198" r="11" fill="#fffdf7"/>
-                    <g class="typing-pupil">
-                        <circle cx="202.5" cy="203" r="6.8" fill="#26321f"/>
-                        <circle cx="205" cy="200" r="2.5" fill="#fff"/>
-                        <circle cx="200" cy="206" r="1.1" fill="#fff"/>
-                    </g>
-                </g>
-
-                <!-- rosy cheeks and a little "w" smile -->
-                <ellipse cx="145" cy="229" rx="9" ry="5.5" fill="#f4a99b" opacity="0.8"/>
-                <ellipse cx="215" cy="229" rx="9" ry="5.5" fill="#f4a99b" opacity="0.8"/>
-                <circle cx="142" cy="227" r="1.6" fill="#fff" opacity="0.8"/>
-                <circle cx="212" cy="227" r="1.6" fill="#fff" opacity="0.8"/>
-                <path d="M171 232q4.5 5 9 0q4.5 5 9 0" fill="none" stroke="#2f3f2d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </g>
-        </g>
+    <!-- Pip sits on the desk behind a little laptop: the same frog as the
+         login page, scaled down and anchored at its feet -->
+    <g transform="translate(262 158) scale(0.6) translate(-180 -306)">
+        {% include 'partials/frog-pip.twig' with {eye_class: 'typing-eye', head_class: 'typing-head'} %}
     </g>
 
     <!-- Soft light from the screen falling on the frog's belly -->
@@ -126,16 +64,12 @@
 
     <!-- Hands tapping away on the keys -->
     <g class="typing-hand hand-left">
-        <circle cx="226" cy="151" r="5"/>
-        <circle cx="230.5" cy="147.5" r="2.2"/>
-        <circle cx="231.5" cy="151.5" r="2.2"/>
-        <circle cx="230" cy="155" r="2.2"/>
+        <ellipse cx="229" cy="150" rx="6" ry="5"/>
+        <path d="M231 147v3M233 149v3" fill="none"/>
     </g>
     <g class="typing-hand hand-right">
-        <circle cx="298" cy="151" r="5"/>
-        <circle cx="293.5" cy="147.5" r="2.2"/>
-        <circle cx="292.5" cy="151.5" r="2.2"/>
-        <circle cx="294" cy="155" r="2.2"/>
+        <ellipse cx="295" cy="150" rx="6" ry="5"/>
+        <path d="M293 147v3M291 149v3" fill="none"/>
     </g>
 
     <!-- Little words, a star and a heart drifting up either side of the frog -->

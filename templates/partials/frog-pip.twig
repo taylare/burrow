@@ -1,0 +1,53 @@
+{#
+    Pip, Burrow's frog: a chubby, outlined little blob with a pale belly,
+    tiny dot eyes, rosy cheeks and a leaf sprouting on top. Drawn on a
+    360x320 grid with Pip centred at x 180 and feet resting on y 300;
+    each scene moves and scales Pip into place.
+
+    Options:
+      eye_class  - class on each eye, used by the blink animation
+      body_class - class on the body, used by the breathing animation
+      head_class - class on the face group, so a scene can tilt the head
+
+    Arms and hands aren't drawn here because they change with each pose
+    (holding a book, typing, waving); the scenes add their own.
+#}
+{% set outline = '#3f6b3b' %}
+{% set skin = '#c4dfa4' %}
+{% set belly = '#ecf5d8' %}
+
+<g class="pip">
+    <!-- little feet with three toes, peeking out at the bottom -->
+    <path d="M140 298c-2 7 2 11 8 10 2 3 7 3 9 0 3 2 8 1 9-4" fill="{{ skin }}" stroke="{{ outline }}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M220 298c2 7-2 11-8 10-2 3-7 3-9 0-3 2-8 1-9-4" fill="{{ skin }}" stroke="{{ outline }}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- one soft blob for head and body, with two eye bumps on top -->
+    <path class="{{ body_class|default('') }}"
+          d="M132 302c-16 0-22-16-20-34 2-18 8-32 18-42-9-10-5-28 10-31 12-3 21 4 24 12 10-3 22-3 32 0 3-8 12-15 24-12 15 3 19 21 10 31 10 10 16 24 18 42 2 18-4 34-20 34z"
+          fill="{{ skin }}" stroke="{{ outline }}" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- pale belly -->
+    <ellipse cx="180" cy="272" rx="44" ry="29" fill="{{ belly }}"/>
+
+    <!-- a tiny leaf sprouting from the top of the head -->
+    <path d="M180 202v-12" fill="none" stroke="{{ outline }}" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M180 192c-3-8-11-11-18-8 2 7 10 10 18 8z" fill="#8cc06f" stroke="{{ outline }}" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M180 190c3-7 10-9 16-6-2 6-9 8-16 6z" fill="#a8d38a" stroke="{{ outline }}" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <g class="{{ head_class|default('') }}">
+        <!-- tiny shiny dot eyes (they blink) -->
+        <g class="{{ eye_class|default('') }}">
+            <ellipse cx="149" cy="208" rx="6" ry="6.6" fill="#2b3a26"/>
+            <circle cx="151" cy="205.5" r="2" fill="#fff"/>
+        </g>
+        <g class="{{ eye_class|default('') }}">
+            <ellipse cx="211" cy="208" rx="6" ry="6.6" fill="#2b3a26"/>
+            <circle cx="213" cy="205.5" r="2" fill="#fff"/>
+        </g>
+
+        <!-- rosy cheeks and a little ":3" mouth -->
+        <ellipse cx="141" cy="226" rx="9" ry="5" fill="#f5ad9f" opacity="0.75"/>
+        <ellipse cx="219" cy="226" rx="9" ry="5" fill="#f5ad9f" opacity="0.75"/>
+        <path d="M171 220q4.5 5 9 0q4.5 5 9 0" fill="none" stroke="{{ outline }}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+</g>

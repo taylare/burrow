@@ -4017,3 +4017,20 @@ main .grid-2 > :nth-child(2) {
 .frog-typing .frog-freckle { fill: #86ad74; opacity: 0.75; }
 .frog-typing .frog-arm { fill: none; stroke: #98bd87; stroke-width: 10; stroke-linecap: round; }
 .frog-typing .typing-hand { fill: #a2c690; }
+
+/* Pip's hands in the typing scene: outlined like the rest of Pip */
+.frog-typing .typing-hand {
+    fill: #c4dfa4;
+    stroke: #3f6b3b;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+
+.frog-typing .typing-hand path {
+    stroke-width: 1.3;
+}
+
+/* The screen's glow sits low, on the belly, so it never hides the face */
+.frog-typing .screen-glow {
+    opacity: 0.3;
+}
