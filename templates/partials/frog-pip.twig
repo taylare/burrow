@@ -1,7 +1,7 @@
 {#
     Pip, Burrow's frog: a chubby, outlined little blob with a pale belly,
     tiny dot eyes, rosy cheeks and a leaf sprouting on top. Drawn on a
-    360x320 grid with Pip centred at x 180 and feet resting on y 300;
+    360x320 grid with Pip centred at x 180 and sitting on y 300;
     each scene moves and scales Pip into place.
 
     Options:
@@ -17,18 +17,18 @@
 {% set belly = '#ecf5d8' %}
 
 <g class="pip">
-    <!-- one soft blob for head and body: two eye bumps on top, round
-         haunches at the sides and little three-toed feet along the bottom -->
+    <!-- one soft blob for head and body: two eye bumps on top and a
+         round, sitting base (feet tucked away underneath) -->
     <path class="{{ body_class|default('') }}"
-          d="M180 298c-4 0-8 2-12 4q-2 5-7 4q-3 4-8 1q-4 3-8-1c-7-2-19-2-25-10-10-12-10-34-2-50 4-10 8-16 12-20-9-10-5-28 10-31 12-3 21 4 24 12 10-3 22-3 32 0 3-8 12-15 24-12 15 3 19 21 10 31 4 4 8 10 12 20 8 16 8 38-2 50-6 8-18 8-25 10q-4 4-8 1q-4 3-8-1q-5 1-7-4c-4-2-8-4-12-4z"
+          d="M180 301c-16 0-34 0-46-3-14-4-20-16-20-32 0-16 6-30 16-40-9-10-5-28 10-31 12-3 21 4 24 12 10-3 22-3 32 0 3-8 12-15 24-12 15 3 19 21 10 31 10 10 16 24 16 40 0 16-6 28-20 32-12 3-30 3-46 3z"
           fill="{{ skin }}" stroke="{{ outline }}" stroke-width="3" stroke-linejoin="round"/>
 
     <!-- pale belly -->
     <ellipse cx="180" cy="268" rx="38" ry="28" fill="{{ belly }}"/>
 
     <!-- curved lines marking the folded back legs -->
-    <path d="M128 288c3-12 13-18 25-14" fill="none" stroke="{{ outline }}" stroke-width="2.6" stroke-linecap="round"/>
-    <path d="M232 288c-3-12-13-18-25-14" fill="none" stroke="{{ outline }}" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M124 286c4-11 14-16 26-13" fill="none" stroke="{{ outline }}" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M236 286c-4-11-14-16-26-13" fill="none" stroke="{{ outline }}" stroke-width="2.6" stroke-linecap="round"/>
 
     <!-- a tiny leaf sprouting from the top of the head -->
     <path d="M180 202v-12" fill="none" stroke="{{ outline }}" stroke-width="2.6" stroke-linecap="round"/>
