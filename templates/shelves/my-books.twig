@@ -45,7 +45,7 @@
             </div>
         {% else %}
             <div class="empty-state">
-                {{ icon.draw('sprout') }}
+                {% include 'partials/pip-mini.twig' %}
                 Nothing here yet. <a href="/search">Find a book</a> or <a href="/import">bring your Goodreads library</a>.
             </div>
         {% endfor %}

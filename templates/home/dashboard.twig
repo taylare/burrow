@@ -40,7 +40,7 @@
                     </div>
                 {% else %}
                     <div class="empty-state">
-                        {{ icon.draw('book') }}
+                        {% include 'partials/pip-mini.twig' %}
                         Nothing on the go. <a href="/search">Find something to read</a>.
                     </div>
                 {% endfor %}

@@ -37,7 +37,7 @@
             {{ ui.pagination(page, has_more, '/search?q=' ~ search_query|url_encode) }}
         {% elseif not open_library_results %}
             <div class="empty-state">
-                {{ icon.draw('search') }}
+                {% include 'partials/pip-mini.twig' %}
                 No books matched that. Try fewer words, or just the author's surname.
             </div>
         {% endif %}
@@ -79,7 +79,7 @@
                 {{ ui.book_tile(book) }}
             {% else %}
                 <div class="empty-state">
-                    {{ icon.draw('books') }}
+                    {% include 'partials/pip-mini.twig' %}
                     The library is empty. Run the Open Library import to fill it up.
                 </div>
             {% endfor %}

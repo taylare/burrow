@@ -84,7 +84,7 @@
 
                     {% if not definitions %}
                         <div class="empty-state">
-                            {{ icon.draw('sliders') }}
+                            {% include 'partials/pip-mini.twig' %}
                             This theme has no settings. Add some with &lt;meta&gt; tags; see the Reference tab.
                         </div>
                     {% endif %}

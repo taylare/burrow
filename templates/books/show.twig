@@ -129,7 +129,7 @@
                         </article>
                     {% else %}
                         <div class="empty-state">
-                            {{ icon.draw('chat') }}
+                            {% include 'partials/pip-mini.twig' %}
                             No reviews yet. What did you think?
                             {% if current_user %}<button type="button" class="button accent small" data-dialog-open="review-dialog">Write the first review</button>{% endif %}
                         </div>

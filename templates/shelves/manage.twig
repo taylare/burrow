@@ -30,7 +30,7 @@
                 </div>
             {% else %}
                 <div class="empty-state">
-                    {{ icon.draw('tag') }}
+                    {% include 'partials/pip-mini.twig' %}
                     No custom shelves yet.
                 </div>
             {% endfor %}

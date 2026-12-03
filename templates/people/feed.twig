@@ -28,7 +28,7 @@
                 </div>
             {% else %}
                 <div class="empty-state">
-                    {{ icon.draw('users') }}
+                    {% include 'partials/pip-mini.twig' %}
                     It's quiet in here. Follow some readers and their books will show up.
                 </div>
             {% endfor %}

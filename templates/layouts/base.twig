@@ -11,6 +11,8 @@
 </head>
 <body>
     {% import 'partials/icons.twig' as icon %}
+    {# Soft drifting blobs of colour behind every page #}
+    <div class="backdrop" aria-hidden="true"><span></span><span></span><span></span></div>
     <header class="site-header">
         <div class="container">
             <a href="/" class="brand" aria-label="Burrow home">
@@ -62,10 +64,33 @@
         </div>
     </main>
 
+    {% include 'partials/footer-scene.twig' %}
     <footer class="site-footer">
         <div class="container">
-            <a href="/" class="brand">{% include 'partials/logo.twig' %} Burrow</a>
-            <span>A cosy home for your books · Book data from <a href="https://openlibrary.org">Open Library</a></span>
+            <div class="footer-brand">
+                <a href="/" class="brand">{% include 'partials/logo.twig' %} Burrow</a>
+                <p>A cosy little home for every book you read.</p>
+            </div>
+            <nav class="footer-links" aria-label="Footer">
+                <div>
+                    <h4>Explore</h4>
+                    <a href="/search">Browse books</a>
+                    <a href="/themes">Themes</a>
+                    <a href="/import">Import from Goodreads</a>
+                </div>
+                <div>
+                    <h4>You</h4>
+                    {% if current_user %}
+                        <a href="/my-books">My books</a>
+                        <a href="/theme/editor">Design my page</a>
+                        <a href="/settings">Settings</a>
+                    {% else %}
+                        <a href="/register">Join</a>
+                        <a href="/login">Log in</a>
+                    {% endif %}
+                </div>
+            </nav>
+            <p class="footer-credit">Book data from <a href="https://openlibrary.org">Open Library</a></p>
         </div>
     </footer>
 </body>

@@ -1,0 +1,7 @@
+{#
+    A small Pip for empty states and little corners of the site.
+    It's the full Pip drawing, cropped to the frog itself.
+#}
+<svg class="pip-mini {{ class|default('') }}" viewBox="104 178 152 128" aria-hidden="true" focusable="false">
+    {% include 'partials/frog-pip.twig' with {eye_class: 'pip-mini-eye', body_class: 'pip-mini-body'} %}
+</svg>

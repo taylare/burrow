@@ -61,7 +61,7 @@
                 </div>
             {% else %}
                 <div class="empty-state">
-                    {{ icon.draw('check') }}
+                    {% include 'partials/pip-mini.twig' %}
                     Everything matched. Press <strong>Finish import</strong> to move them onto your shelves.
                 </div>
             {% endfor %}

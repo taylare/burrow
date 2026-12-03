@@ -7,16 +7,17 @@
 {% macro cover(book, size = 'M') %}
     {% set tone = book.id is defined ? book.id % 6 : (book.title|length % 6) %}
     <div class="cover tone-{{ tone }}">
+        {# The cloth-style fallback is always drawn; a cover image sits on top
+           of it, and app.js removes the image if it fails to load #}
+        <div class="cover-fallback">
+            <span>{{ book.title }}</span>
+            {% if book.author_names is defined and book.author_names %}
+                <span class="rule"></span>
+                <small>{{ book.author_names }}</small>
+            {% endif %}
+        </div>
         {% if book.cover_id %}
             <img src="{{ cover_url(book.cover_id, size) }}" alt="Cover of {{ book.title }}" loading="lazy">
-        {% else %}
-            <div class="cover-fallback">
-                <span>{{ book.title }}</span>
-                {% if book.author_names is defined and book.author_names %}
-                    <span class="rule"></span>
-                    <small>{{ book.author_names }}</small>
-                {% endif %}
-            </div>
         {% endif %}
     </div>
 {% endmacro %}

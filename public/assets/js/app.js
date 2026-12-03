@@ -45,6 +45,87 @@
     });
 
     // ------------------------------------------------------------------
+    // Broken cover images: remove them so the cloth-style cover shows
+    // ------------------------------------------------------------------
+
+    function removeIfBroken(image) {
+        if (image.complete && image.naturalWidth === 0) {
+            image.remove();
+        }
+    }
+
+    // Errors don't bubble, so listen in the capture phase
+    document.addEventListener('error', (event) => {
+        if (event.target instanceof HTMLImageElement && event.target.closest('.cover')) {
+            event.target.remove();
+        }
+    }, true);
+
+    // Some images may have failed before this script ran
+    document.querySelectorAll('.cover img').forEach(removeIfBroken);
+
+    // ------------------------------------------------------------------
+    // Scroll reveal: cards and books rise into place as they come into view
+    // ------------------------------------------------------------------
+
+    const prefersLessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if ('IntersectionObserver' in window && !prefersLessMotion) {
+        const revealTargets = document.querySelectorAll('.card, .feature, .stat, .book-tile, .theme-card, .section-title, .book-community');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) {
+                    return;
+                }
+
+                // Siblings arriving together are staggered slightly
+                const siblings = Array.from(entry.target.parentElement?.children ?? []);
+                const position = Math.max(0, siblings.indexOf(entry.target));
+                entry.target.style.transitionDelay = Math.min(position, 8) * 60 + 'ms';
+                entry.target.classList.add('revealed');
+                entry.target.classList.remove('reveal-pending');
+                observer.unobserve(entry.target);
+            });
+        }, { rootMargin: '0px 0px -40px 0px' });
+
+        revealTargets.forEach((element) => {
+            element.classList.add('reveal-pending');
+            observer.observe(element);
+        });
+    }
+
+    // ------------------------------------------------------------------
+    // Numbers in stat tiles count up from zero when they appear
+    // ------------------------------------------------------------------
+
+    document.querySelectorAll('.stat strong').forEach((number) => {
+        const target = parseInt(number.textContent, 10);
+
+        if (Number.isNaN(target) || target === 0 || prefersLessMotion) {
+            return;
+        }
+
+        const duration = 900;
+        const start = performance.now();
+        number.textContent = '0';
+
+        function tick(now) {
+            const progress = Math.min(1, (now - start) / duration);
+
+            // Ease out so the count slows as it lands
+            const eased = 1 - Math.pow(1 - progress, 3);
+            number.textContent = String(Math.round(target * eased));
+
+            if (progress < 1) {
+                requestAnimationFrame(tick);
+            }
+        }
+
+        requestAnimationFrame(tick);
+    });
+
+    // ------------------------------------------------------------------
     // Modals: buttons with data-dialog-open="id" open that <dialog>
     // ------------------------------------------------------------------
 
