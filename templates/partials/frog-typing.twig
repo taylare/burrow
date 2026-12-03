@@ -62,15 +62,10 @@
     <path d="M262 133c-5 1.5-7 6-6 10.5 5-.5 7.5-4.5 6-10.5zM262 133c4 2 5.5 6.5 4 10.5-4-1.5-5.5-5-4-10.5z" class="laptop-logo"/>
     <rect x="218" y="152" width="88" height="5" rx="2.5" class="laptop-base"/>
 
-    <!-- Paws tapping away on the keys -->
-    <g class="typing-hand hand-left">
-        <path d="M223 151c0-3 2-5 5-5 1-2 5-2 6 0 2 0 4 2 3 4 0 3-5 5-8 5-3-1-6-2-6-4z"/>
-        <path d="M229 147l-.5 2.5M232.5 147l-.3 2.5" fill="none"/>
-    </g>
-    <g class="typing-hand hand-right">
-        <path d="M301 151c0-3-2-5-5-5-1-2-5-2-6 0-2 0-4 2-3 4 0 3 5 5 8 5 3-1 6-2 6-4z"/>
-        <path d="M295 147l.5 2.5M291.5 147l.3 2.5" fill="none"/>
-    </g>
+    <!-- Stubby arms resting on the keys -->
+    <!-- The tapping animation moves each group, so the tilt lives on the ellipse inside -->
+    <g class="typing-hand hand-left"><ellipse cx="231" cy="149" rx="8" ry="5" transform="rotate(25 231 149)"/></g>
+    <g class="typing-hand hand-right"><ellipse cx="293" cy="149" rx="8" ry="5" transform="rotate(-25 293 149)"/></g>
 
     <!-- Little words, a star and a heart drifting up either side of the frog -->
     <g class="floating-words">
